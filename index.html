@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZETA DIVISION 試合スケジュール</title>
+<meta name="description" content="ZETA DIVISION 所属選手が出場する大会の試合日・開始時間・ライブ配信URLを、チーム競技は部門ごと、個人競技は選手ごとにまとめて表示します。">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="ZETA DIVISION 試合スケジュール">
+<meta property="og:description" content="所属選手が出場する大会の試合日・開始時間・ライブ配信をまとめて表示します。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='17' font-weight='bold' fill='%23e6002d' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark">ZETA</span>
+      <span class="brand-sub">DIVISION 試合スケジュール</span>
+    </div>
+    <p class="tagline">所属選手が出場する大会の試合日・開始時間・ライブ配信をまとめて表示します。</p>
+    <div class="meta-row">
+      <span id="generated" class="meta-chip"></span>
+      <span id="lp-status" class="meta-chip lp" hidden></span>
+      <a class="meta-chip link" href="https://zetadivision.com/members" target="_blank" rel="noopener">選手情報の出典: zetadivision.com/members</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs wrap" id="tabs">
+  <button class="tab is-active" data-view="upcoming">直近の試合</button>
+  <button class="tab" data-view="team">チーム競技（部門別）</button>
+  <button class="tab" data-view="solo">個人競技（選手別）</button>
+</nav>
+
+<div class="wrap toolbar">
+  <label class="switch">
+    <input type="checkbox" id="showPast">
+    <span>終了した日程も表示</span>
+  </label>
+  <input type="search" id="search" placeholder="選手名・部門・大会名で絞り込み">
+</div>
+
+<main class="wrap" id="app">
+  <p class="loading">読み込み中…</p>
+</main>
+
+<footer class="site-footer wrap">
+  <p><strong>「選手」の定義:</strong> ZETA DIVISION に所属し、CREATOR 以外の部門に在籍する人。うち肩書きが ATHLETE / ACADEMY ATHLETE の人を「選手」として表示し、COACH・ANALYST 等は「スタッフ」として別枠で表示しています（部門ページ上で肩書きが CREATOR の人は除外）。</p>
+  <p><strong>データ元:</strong> 部門・メンバーは <a href="https://zetadivision.com/members" target="_blank" rel="noopener">zetadivision.com/members</a> と各部門ページ、試合日程・配信URLは ZETA DIVISION 公式ニュースの「〜に出場」記事、および <a href="https://liquipedia.net/" target="_blank" rel="noopener">Liquipedia</a> の ZETA DIVISION チームページから自動取得しています。<span class="badge badge-manual">外部ソース</span> が付いた大会は、公式の出場告知がまだ出ていないため一次情報から手動で補ったものです。</p>
+  <p><strong>Liquipedia 優先:</strong> ZETA公式サイトと Liquipedia で試合日・開始時刻・会期が食い違う場合は <strong>Liquipedia の情報を正</strong>として表示し、ZETA公式サイト側の記載を併記しています。<span class="badge badge-lp">Liquipedia照合済</span> は Liquipedia 上で該当大会を確認できたもの、<span class="badge badge-lp">Liquipedia</span> は Liquipedia のみに掲載されている大会です。</p>
+  <p>時刻はすべて日本時間（JST）。記載のない開始時刻は「未発表」と表示します。</p>
+  <p class="attrib">Liquipedia の内容は <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC-BY-SA 3.0</a> で提供されています。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

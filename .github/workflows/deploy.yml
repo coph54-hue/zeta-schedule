@@ -1,0 +1,69 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # 毎日 6:00 JST に最新データで再ビルドする
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      scrape:
+        description: "ZETA公式サイトと Liquipedia を取得し直す"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Liquipedia のレスポンスを再利用してリクエスト数を抑える
+      - name: Restore Liquipedia cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: liquipedia-${{ github.run_id }}
+          restore-keys: liquipedia-
+
+      - name: Build
+        env:
+          # Liquipedia は User-Agent に連絡先を求めている。
+          # リポジトリの Settings > Secrets に LIQUIPEDIA_CONTACT を登録しておく。
+          LIQUIPEDIA_CONTACT: ${{ secrets.LIQUIPEDIA_CONTACT || github.repositoryUrl }}
+        run: |
+          # 定期実行と、手動実行で scrape を選んだときだけ取得し直す。
+          # push のときはコミット済みの data.json をそのまま使う。
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.scrape }}" = "true" ]; then
+            python3 build.py --scrape
+          else
+            python3 build.py
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

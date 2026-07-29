@@ -1,0 +1,88 @@
+{
+ "_comment": [
+  "ZETA DIVISION 公式ニュースにまだ『〜に出場』記事が出ていないが、",
+  "外部の一次情報で出場が確定している大会を手動で補う。",
+  "公式記事が出た時点で scrape.py 側のデータが優先されるよう、",
+  "app.js は同名の大会があればこちらを表示しない。"
+ ],
+ "events": [
+  {
+   "id": "manual-idv-ijl2026summer-finals",
+   "tournament": "第五人格8周年『Ghost Wedding 8arty』& 2026年夏季IJL決勝戦",
+   "title": "IdentityV 第五人格部門 – 2026年夏季IJL決勝戦",
+   "divisions": ["IDENTITY V"],
+   "players": ["Alphar", "DoLisu", "Hametu", "mkmldy", "Rose", "Shinami", "Silk", "MiraiK"],
+   "schedule": [
+    {"date": "2026-07-31", "time": null, "label": "DAY 1 : 2026年7月31日(金) ※開始時刻未発表", "corrected": false},
+    {"date": "2026-08-01", "time": null, "label": "DAY 2 : 2026年8月1日(土) ※開始時刻未発表", "corrected": false},
+    {"date": "2026-08-02", "time": null, "label": "DAY 3 : 2026年8月2日(日) 決勝戦 ※開始時刻未発表", "corrected": false}
+   ],
+   "streams": [
+    {"url": "https://www.youtube.com/@identityvjp", "label": "YouTube (Identity V 公式)"}
+   ],
+   "official": [
+    {"url": "https://www.identityv.jp/IJLleague/", "label": "HP – Identity V Japan League"}
+   ],
+   "player_links": [],
+   "source": "https://zetadivision.com/news/2026/07/26/46018",
+   "published": "2026-07-26",
+   "excerpt": "ZETA公式の物販告知記事で日程(7月31日〜8月2日)が告知されている。出場告知記事は未掲載のため手動で補完。",
+   "reported": false,
+   "manual": true,
+   "note": "日程は ZETA 公式の物販告知記事から。各日の開始時刻は未発表。"
+  },
+  {
+   "id": "manual-unite-worlds-2026",
+   "tournament": "Pokémon UNITE World Championship 2026",
+   "title": "POKÉMON UNITE部門 – 『Pokémon UNITE World Championship 2026』に出場",
+   "divisions": ["POKÉMON UNITE"],
+   "players": ["Vitoppo", "Rom", "Mizutama", "Nomu", "ResTA"],
+   "schedule": [
+    {"date": "2026-08-28", "time": null, "label": "DAY 1 : 2026年8月28日(金) グループステージ ※現地時間(PT)・開始時刻未発表", "corrected": false},
+    {"date": "2026-08-29", "time": null, "label": "DAY 2 : 2026年8月29日(土) ※現地時間(PT)・開始時刻未発表", "corrected": false},
+    {"date": "2026-08-30", "time": null, "label": "DAY 3 : 2026年8月30日(日) 決勝 ※現地時間(PT)・開始時刻未発表", "corrected": false}
+   ],
+   "streams": [
+    {"url": "https://www.twitch.tv/PokemonUnite", "label": "Twitch (Pokémon UNITE 公式)"},
+    {"url": "https://www.youtube.com/@PokemonUnite/live", "label": "YouTube (Pokémon UNITE 公式)"}
+   ],
+   "official": [
+    {"url": "https://liquipedia.net/pokemon/Pokemon_UNITE_World_Championship/2026", "label": "Liquipedia"},
+    {"url": "https://worlds.pokemon.com/", "label": "HP – Pokémon World Championships"}
+   ],
+   "player_links": [],
+   "source": "https://liquipedia.net/pokemon/Pokemon_UNITE_World_Championship/2026",
+   "published": "2026-06-08",
+   "excerpt": "8月28日〜30日 米サンフランシスコ (Moscone Center / Chase Center) 開催。ZETA DIVISION は日本リーグ経由で出場が確定。",
+   "reported": false,
+   "manual": true,
+   "note": "日付は現地時間(PT)。日本時間では概ね+16時間となる。開始時刻は未発表。"
+  },
+  {
+   "id": "manual-algs-2026-split2-proleague-apacn",
+   "tournament": "Apex Legends Global Series 2026: Split 2 Pro League – APAC North",
+   "title": "APEX LEGENDS部門 – 『ALGS 2026: Split 2 Pro League – APAC North』に出場",
+   "divisions": ["APEX LEGENDS"],
+   "players": ["YukaF", "Satuki", "Mike", "Yamato"],
+   "schedule": [
+    {"date": "2026-08-21", "time": null, "label": "レギュラーシーズン開幕 : 2026年8月21日(金) ※詳細日程未発表", "corrected": false},
+    {"date": "2026-09-13", "time": null, "label": "Regional Final : 2026年9月13日(日) 24:00~ (15:00 UTC 開始) ※日本時間では9月14日未明", "corrected": false}
+   ],
+   "streams": [
+    {"url": "https://www.youtube.com/@esports_rage", "label": "YouTube (参考: Split 1 の日本語配信元)"},
+    {"url": "https://www.twitch.tv/esports_rage", "label": "Twitch (参考: Split 1 の日本語配信元)"}
+   ],
+   "official": [
+    {"url": "https://algs.ea.com/ja/", "label": "HP (ALGS)"},
+    {"url": "https://liquipedia.net/apexlegends/Apex_Legends_Global_Series/2026/Split_2/Pro_League/APAC_North", "label": "Liquipedia"}
+   ],
+   "player_links": [],
+   "source": "https://liquipedia.net/apexlegends/Apex_Legends_Global_Series/2026/Split_2/Pro_League/APAC_North",
+   "published": "2026-07-17",
+   "excerpt": "会期 2026年8月21日〜9月13日。ZETA DIVISION は Split 1 APAC North 1位通過で出場が確定している。",
+   "reported": false,
+   "manual": true,
+   "note": "配信URLは Split 1 と同じ日本語配信元を参考として掲載。Split 2 の配信体制は未発表。"
+  }
+ ]
+}

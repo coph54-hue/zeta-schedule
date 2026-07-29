@@ -1,0 +1,12 @@
+# Liquipedia API のレスポンスキャッシュ
+.cache/
+
+# ビルド成果物 (CI で生成する)
+dist/
+
+# Liquipedia 側の生データ (確認用。data.json に取り込み済み)
+liquipedia.json
+
+.DS_Store
+__pycache__/
+*.pyc
