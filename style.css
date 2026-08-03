@@ -211,7 +211,102 @@ main { padding: 24px 20px 60px; }
   margin: 10px 0;
 }
 
-.event.is-past { opacity: .5; }
+.event.is-past { opacity: .55; }
+
+/* 入賞した大会は埋もれさせない */
+.event.is-past.is-top3 {
+  opacity: 1;
+  border-color: rgba(214, 173, 74, .45);
+  background: linear-gradient(180deg, rgba(214, 173, 74, .08) 0%, var(--panel-2) 60%);
+}
+
+/* ---------- 順位 ---------- */
+
+.result {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-radius: 999px;
+  flex: none;
+}
+
+/* TOP3: 金・銀・銅で大きく見せる */
+.result--top {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  padding: 4px 13px;
+  color: #1a1508;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, .35);
+}
+
+.result--p1 { background: linear-gradient(135deg, #ffe89a 0%, #e8b33c 55%, #b8871d 100%); }
+.result--p2 { background: linear-gradient(135deg, #f2f4f7 0%, #c3cbd4 55%, #97a1ac 100%); }
+.result--p3 { background: linear-gradient(135deg, #f0c39a 0%, #cd8a4f 55%, #9c6330 100%); }
+
+/* 4位以下は控えめに */
+.result--sub {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+/* 個人競技の選手ごとの順位 */
+.event-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 9px 0 0;
+}
+
+.place-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11.5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: var(--muted);
+}
+
+.place-chip-rank { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.place-chip--top {
+  border-color: rgba(214, 173, 74, .5);
+  background: rgba(214, 173, 74, .1);
+  color: #f0d79a;
+}
+
+/* ---------- 戦績セクションの見出し ---------- */
+
+.past-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.past-head-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+.past-head-more { font-size: 11px; color: #6b6b78; }
+
+.event-period {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0 0;
+}
 
 .event-top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 
@@ -269,6 +364,16 @@ main { padding: 24px 20px 60px; }
 .sched-label .conflict { display: block; font-size: 11px; margin-top: 1px; }
 
 .row-vs { font-size: 13px; font-weight: 700; color: var(--fg); }
+
+.row.is-past { opacity: .55; }
+
+.row.is-past.is-top3 {
+  opacity: 1;
+  border-color: rgba(214, 173, 74, .45);
+  background: linear-gradient(180deg, rgba(214, 173, 74, .08) 0%, var(--panel) 60%);
+}
+
+.row-main > .result { margin-top: 5px; display: inline-block; }
 
 .event-players {
   font-size: 11.5px;

@@ -201,6 +201,57 @@ def extract_matches(html, wiki):
     return out
 
 
+def parse_place(text):
+    """"1st" / "3rd" / "5th - 8th" / "9th-16th" を (数値, 表示用文字列) に直す。"""
+    nums = re.findall(r"(\d+)\s*(?:st|nd|rd|th)", text or "", re.I)
+    if not nums:
+        return None, (text or "").strip() or None
+    if len(nums) >= 2 and nums[0] != nums[1]:
+        return int(nums[0]), f"{nums[0]}〜{nums[1]}位"
+    return int(nums[0]), f"{nums[0]}位"
+
+
+def extract_achievements(html, wiki):
+    """Results > Achievements テーブルから大会ごとの順位を取り出す。"""
+    section = _section(html, "Results")
+    if not section:
+        return []
+    section = section.replace("&#95;&#95;", "__")
+
+    out = []
+    for row in re.findall(r'<tr class="table2__row--body.*?</tr>', section, re.S):
+        date = re.search(r">(\d{4}-\d{2}-\d{2})<", row)
+        if not date:
+            continue
+        # 順位セル(placement-box を含む td)を特定する
+        cell = re.search(r"<td[^>]*>(?:(?!</td>).)*?placement-box.*?</td>", row, re.S)
+        if not cell:
+            continue
+        sort_val = re.search(r'data-sort-value="(\d+)"', cell.group(0))
+        ptext = re.search(r'placement-text">(.*?)</span>', cell.group(0), re.S)
+        place, place_text = parse_place(text_of(ptext.group(1)) if ptext else "")
+        if place is None and sort_val:
+            place, place_text = int(sort_val.group(1)), f"{sort_val.group(1)}位"
+        if place is None:
+            continue
+
+        tours = re.findall(r'<td[^>]*data-sort-value="([^"]+)">\s*<a href="([^"]+)"', row)
+        name = url = None
+        if tours:
+            name, href = tours[-1]
+            url = "https://liquipedia.net" + href
+
+        out.append({
+            "wiki": wiki,
+            "date": date.group(1),
+            "place": place,
+            "place_text": place_text,
+            "tournament": unescape(name) if name else None,
+            "url": url,
+        })
+    return out
+
+
 def _range_dates(text, today):
     """"Jul 16 – Sep 06" のような会期表記を ISO 日付に直す(年は今日から推定)。"""
     parts = re.findall(r"([A-Z][a-z]{2})\s+(\d{1,2})(?:,\s*(\d{4}))?", text)
@@ -257,7 +308,7 @@ def extract_tournaments(html, wiki, today):
 
 def collect(ttl=CACHE_TTL):
     today = datetime.now(JST).date()
-    matches, tournaments, pages = [], [], {}
+    matches, tournaments, achievements, pages = [], [], [], {}
 
     for wiki, division in WIKIS.items():
         print(f"  Liquipedia: {wiki} …", flush=True)
@@ -271,12 +322,16 @@ def collect(ttl=CACHE_TTL):
         for t in extract_tournaments(html, wiki, today):
             t["division"] = division
             tournaments.append(t)
+        for a in extract_achievements(html, wiki):
+            a["division"] = division
+            achievements.append(a)
 
     return {
         "generated_at": datetime.now(JST).isoformat(timespec="seconds"),
         "team_pages": pages,
         "matches": matches,
         "tournaments": tournaments,
+        "achievements": achievements,
     }
 
 
@@ -284,10 +339,13 @@ def main():
     ttl = 0 if "--force" in sys.argv else CACHE_TTL
     data = collect(ttl)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n=> {OUT} (試合 {len(data['matches'])} / 大会 {len(data['tournaments'])})")
+    print(f"\n=> {OUT} (試合 {len(data['matches'])} / 大会 {len(data['tournaments'])}"
+          f" / 戦績 {len(data['achievements'])})")
     for m in data["matches"]:
         print(f"    {m['date']} {m['time']} JST  [{m['division']}] "
               f"vs {m['opponent'] or '?'} — {m['tournament']}")
+    for a in sorted(data["achievements"], key=lambda x: x["date"], reverse=True)[:12]:
+        print(f"    {a['date']} {a['place_text']:>8}  [{a['division']}] {a['tournament']}")
 
 
 if __name__ == "__main__":

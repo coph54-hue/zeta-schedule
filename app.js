@@ -72,6 +72,11 @@ const isOngoing = (s) => {
 
 const dateText = (s) => s.end ? `${fmtDate(s.date)}–${fmtDate(s.end)}` : fmtDate(s.date);
 
+const ymd = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${y}/${m}/${d}`;
+};
+
 /** ZETA の記事タグは「2WINz / Haru / Toshi」のように分割されることがあるため、
  *  部門の登録名に解決して表示する。 */
 function resolvePlayers(e) {
@@ -168,6 +173,39 @@ function schedRow(e, s, todayStr) {
   return li;
 }
 
+/** その大会の順位。個人競技では表示中の選手自身の順位を優先する。 */
+function placementFor(e, playerName) {
+  const r = e.result;
+  if (!r) return null;
+  if (playerName && r.players && r.players.length) {
+    const mine = r.players.find((p) => samePlayer(p.name, playerName));
+    if (mine) return { place: mine.place, text: mine.place_text, own: true, result: r };
+  }
+  if (r.place == null) return null;
+  return { place: r.place, text: r.place_text, own: false, result: r };
+}
+
+const TOP3 = { 1: "🥇 優勝", 2: "🥈 準優勝", 3: "🥉 3位" };
+
+/** TOP3 は金銀銅で大きく、4位以下は控えめに出す。 */
+function resultBadge(e, playerName) {
+  const p = placementFor(e, playerName);
+  if (!p) return null;
+  const top = p.place <= 3 && TOP3[p.place];
+  const node = el("span", top ? `result result--top result--p${p.place}` : "result result--sub",
+    top ? TOP3[p.place] : p.text);
+  const src = p.result.source === "liquipedia" ? "Liquipedia" : "ZETA公式";
+  node.title = p.own
+    ? `${playerName} の最終順位 ${p.text}（出典: ${src}）`
+    : `最終順位 ${p.text}（出典: ${src}）`;
+  return node;
+}
+
+const isTop3 = (e, playerName) => {
+  const p = placementFor(e, playerName);
+  return !!(p && p.place <= 3);
+};
+
 function statusBadge(e) {
   const t = todayISO();
   if (e.schedule.some((s) => s.date === t)) return el("span", "badge badge-live", "本日開催");
@@ -179,8 +217,11 @@ function statusBadge(e) {
   return el("span", "badge badge-done", "終了");
 }
 
-function eventCard(e, { showDivision = false } = {}) {
-  const card = el("article", "event" + (isUpcoming(e) ? "" : " is-past"));
+function eventCard(e, { showDivision = false, player = null } = {}) {
+  const past = !isUpcoming(e);
+  const medal = past && isTop3(e, player);
+  const card = el("article",
+    "event" + (past ? " is-past" : "") + (medal ? " is-top3" : ""));
 
   const top = el("div", "event-top");
   const h = el("h4", "event-title");
@@ -189,7 +230,10 @@ function eventCard(e, { showDivision = false } = {}) {
   h.appendChild(a);
   top.appendChild(h);
   if (showDivision) e.divisions.forEach((d) => top.appendChild(el("span", "badge badge-div", d)));
-  top.appendChild(statusBadge(e));
+
+  const badge = past ? resultBadge(e, player) : null;
+  if (badge) top.appendChild(badge);
+  else top.appendChild(statusBadge(e));
   if (e.manual) top.appendChild(el("span", "badge badge-manual", "外部ソース"));
   if (e.from_liquipedia) top.appendChild(el("span", "badge badge-lp", "Liquipedia"));
   else if (e.liquipedia) top.appendChild(el("span", "badge badge-lp", "Liquipedia照合済"));
@@ -200,11 +244,39 @@ function eventCard(e, { showDivision = false } = {}) {
     card.appendChild(el("p", "event-players", "出場: " + players.join(", ")));
   }
 
-  const ul = el("ul", "sched");
   const t = todayISO();
-  const rows = state.showPast ? e.schedule : e.schedule.filter((s) => endOf(s) >= t);
-  (rows.length ? rows : e.schedule).forEach((s) => ul.appendChild(schedRow(e, s, t)));
-  card.appendChild(ul);
+  if (past) {
+    // 終了した大会は日程を1行にまとめ、順位が主役になるようにする
+    if (e.schedule.length) {
+      const from = e.schedule[0].date;
+      const to = e.schedule.reduce((m, s) => (endOf(s) > m ? endOf(s) : m), from);
+      const span = from === to ? ymd(from) : `${ymd(from)}〜${ymd(to)}`;
+      const days = e.schedule.length > 1 ? `（全${e.schedule.length}日）` : "";
+      card.appendChild(el("p", "event-period", span + days));
+    }
+  } else {
+    const ul = el("ul", "sched");
+    const rows = e.schedule.filter((s) => endOf(s) >= t);
+    (rows.length ? rows : e.schedule).forEach((s) => ul.appendChild(schedRow(e, s, t)));
+    card.appendChild(ul);
+  }
+
+  // 個人競技は選手ごとに順位が違うので、全員分も並べる
+  const r = e.result;
+  if (!isUpcoming(e) && r && r.players && r.players.length > 1) {
+    const line = el("p", "event-places");
+    r.players.forEach((p) => {
+      const chip = el("span", "place-chip" + (p.place <= 3 ? " place-chip--top" : ""));
+      chip.appendChild(el("span", "place-chip-name", p.name));
+      chip.appendChild(el("span", "place-chip-rank", p.place_text));
+      line.appendChild(chip);
+    });
+    card.appendChild(line);
+  }
+  if (!isUpcoming(e) && r && r.zeta_place_text && r.place_text !== r.zeta_place_text) {
+    card.appendChild(el("p", "event-note",
+      `※ 順位は Liquipedia の ${r.place_text} を採用（ZETA公式サイトの記載は ${r.zeta_place_text}）`));
+  }
 
   const period = (e.conflicts || []).find((c) => c.field === "period");
   if (period) {
@@ -222,8 +294,37 @@ function eventCard(e, { showDivision = false } = {}) {
 
 /* ---------------- views ---------------- */
 
+/** 検索条件に合う大会すべて(開催前後を問わない) */
+function queryEvents() {
+  return state.data.events.filter((e) => matchesQuery(e));
+}
+
+/** タイムライン用: 「終了した日程も表示」が off なら開催予定・開催中だけ */
 function visibleEvents() {
-  return state.data.events.filter((e) => (state.showPast || isUpcoming(e)) && matchesQuery(e));
+  return queryEvents().filter((e) => state.showPast || isUpcoming(e));
+}
+
+/** 部門別・選手別用: 開催予定と、直近の戦績に分ける */
+const RECENT_RESULTS = 3;
+
+function splitEvents(events) {
+  const upcoming = events.filter(isUpcoming)
+    .sort((a, b) => firstDate(a).localeCompare(firstDate(b)));
+  const past = events.filter((e) => !isUpcoming(e))
+    .sort((a, b) => firstDate(b).localeCompare(firstDate(a)));
+  return { upcoming, past: state.showPast ? past : past.slice(0, RECENT_RESULTS), all: past.length };
+}
+
+function appendPast(body, past, total, opts) {
+  if (!past.length) return;
+  const head = el("div", "past-head");
+  head.appendChild(el("span", "past-head-label", "これまでの戦績"));
+  if (!state.showPast && total > past.length) {
+    head.appendChild(el("span", "past-head-more",
+      `直近 ${past.length}件 / 全 ${total}件（「終了した日程も表示」で全件）`));
+  }
+  body.appendChild(head);
+  past.forEach((e) => body.appendChild(eventCard(e, opts)));
 }
 
 /** 直近の試合: 全部門を日付順に並べる */
@@ -257,7 +358,14 @@ function renderUpcoming(root) {
     byDay.get(day)
       .sort((a, b) => (a.s.time || "99:99").localeCompare(b.s.time || "99:99"))
       .forEach(({ e, s }) => {
-        const row = el("div", "row");
+        const past = !isUpcoming(e);
+        // 順位は大会単位の情報なので、最終日の行にだけ出す
+        const lastDay = e.schedule.length
+          ? e.schedule.reduce((m, x) => (endOf(x) > m ? endOf(x) : m), e.schedule[0].date)
+          : null;
+        const showResult = past && endOf(s) === lastDay;
+        const row = el("div", "row" + (past ? " is-past" : "")
+          + (showResult && isTop3(e) ? " is-top3" : ""));
         row.appendChild(el("div", "row-time" + (s.time ? "" : " tba"),
           s.time || (s.end ? `会期 ${dateText(s)}` : "時刻未発表")));
         const main = el("div", "row-main");
@@ -270,6 +378,10 @@ function renderUpcoming(root) {
         if (e.liquipedia) title.appendChild(el("span", "badge badge-lp",
           e.from_liquipedia ? " Liquipedia" : " Liquipedia照合済"));
         main.appendChild(title);
+        if (showResult) {
+          const badge = resultBadge(e);
+          if (badge) main.appendChild(badge);
+        }
         if (s.opponent) main.appendChild(el("div", "row-vs", `vs ${s.opponent}`));
         main.appendChild(el("div", "row-sub", (s.approx ? "※本文からの推定: " : "") + s.label));
         const cf = (e.conflicts || []).find((c) => c.date === s.date && c.field !== "period");
@@ -292,9 +404,8 @@ function renderTeams(root) {
   let shown = 0;
 
   teams.forEach((team) => {
-    const events = visibleEvents()
-      .filter((e) => e.divisions.includes(team.name))
-      .sort((a, b) => firstDate(b).localeCompare(firstDate(a)));
+    const events = queryEvents().filter((e) => e.divisions.includes(team.name));
+    const split = splitEvents(events);
 
     const roster = team.members.filter(isAthlete);
     const staff = team.members.filter(isStaff);
@@ -312,13 +423,12 @@ function renderTeams(root) {
     sec.appendChild(head);
 
     const body = el("div", "division-body");
-    if (events.length) {
-      events.forEach((e) => body.appendChild(eventCard(e)));
+    if (split.upcoming.length) {
+      split.upcoming.forEach((e) => body.appendChild(eventCard(e)));
     } else {
-      body.appendChild(el("p", "empty", state.showPast
-        ? "この部門の大会情報はありません。"
-        : "現在、開催予定の大会はありません。"));
+      body.appendChild(el("p", "empty", "現在、開催予定の大会はありません。"));
     }
+    appendPast(body, split.past, split.all, {});
 
     if (staff.length) {
       const d = el("details", "staff");
@@ -342,7 +452,7 @@ function renderSolo(root) {
   let shown = 0;
 
   teams.forEach((team) => {
-    const divEvents = visibleEvents().filter((e) => e.divisions.includes(team.name));
+    const divEvents = queryEvents().filter((e) => e.divisions.includes(team.name));
     const athletes = team.members.filter(isAthlete);
     const staff = team.members.filter(isStaff);
 
@@ -351,15 +461,14 @@ function renderSolo(root) {
       !e.players.some((p) => team.members.some((m) => samePlayer(m.name, p))));
 
     // 記事の部門タグが漏れていることがあるので、選手名タグが完全一致する大会も拾う
-    const exact = (m) => visibleEvents().filter((e) =>
+    const exact = (m) => queryEvents().filter((e) =>
       !e.divisions.includes(team.name) && e.players.some((p) => norm(p) === norm(m.name)));
 
     const perPlayer = athletes.map((m) => ({
       member: m,
       events: divEvents
         .filter((e) => e.players.some((p) => samePlayer(m.name, p)))
-        .concat(exact(m))
-        .sort((a, b) => firstDate(b).localeCompare(firstDate(a))),
+        .concat(exact(m)),
     }));
 
     const anything = perPlayer.some((p) => p.events.length) || orphan.length;
@@ -391,13 +500,25 @@ function renderSolo(root) {
       ph.appendChild(el("span", "player-role", member.role));
       p.appendChild(ph);
 
-      if (events.length) {
-        events.forEach((e) => p.appendChild(
-          eventCard(e, { showDivision: !e.divisions.includes(team.name) })));
+      const split = splitEvents(events);
+      const opts = (e) => ({ showDivision: !e.divisions.includes(team.name), player: member.name });
+      if (split.upcoming.length) {
+        split.upcoming.forEach((e) => p.appendChild(eventCard(e, opts(e))));
       } else {
-        p.appendChild(el("p", "empty", state.showPast
-          ? "大会情報はありません。" : "現在、開催予定の大会はありません。"));
+        p.appendChild(el("p", "empty", "現在、開催予定の大会はありません。"));
       }
+      split.past.forEach((e, i) => {
+        if (i === 0) {
+          const head = el("div", "past-head");
+          head.appendChild(el("span", "past-head-label", "これまでの戦績"));
+          if (!state.showPast && split.all > split.past.length) {
+            head.appendChild(el("span", "past-head-more",
+              `直近 ${split.past.length}件 / 全 ${split.all}件`));
+          }
+          p.appendChild(head);
+        }
+        p.appendChild(eventCard(e, opts(e)));
+      });
       body.appendChild(p);
     });
 
@@ -406,7 +527,9 @@ function renderSolo(root) {
       const ph = el("div", "player-head");
       ph.appendChild(el("span", "player-name", "部門全体 / 出場選手の記載なし"));
       p.appendChild(ph);
-      orphan.forEach((e) => p.appendChild(eventCard(e)));
+      const os = splitEvents(orphan);
+      os.upcoming.forEach((e) => p.appendChild(eventCard(e)));
+      appendPast(p, os.past, os.all, {});
       body.appendChild(p);
     }
 

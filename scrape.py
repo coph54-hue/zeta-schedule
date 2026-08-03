@@ -353,6 +353,7 @@ def parse_article(url, html):
         "streams": streams,
         "official": official,
         "player_links": player_links,
+        "text": text,
         "excerpt": re.sub(r"\s+", " ", text).strip()[:400],
     }
 
@@ -387,6 +388,92 @@ def tournament_name(title):
     return m.group(1) if m else title
 
 
+# ---------------------------------------------------------------- 結果(順位)の抽出
+
+# 本文中の順位表現。前にあるものほど信頼できる。
+PLACE_PATTERNS = [
+    r"最終順位\s*(\d+)\s*位",
+    r"総合順位\s*(\d+)\s*位",
+    r"総合\s*(\d+)\s*位",
+    r"(\d+)\s*位\s*(?:で|にて|フィニッシュ)",
+]
+
+
+def _place_from_text(text):
+    for pat in PLACE_PATTERNS:
+        m = re.search(pat, text)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def _place_from_title(title):
+    """タイトル末尾の「優勝」「準優勝」「3位」などを拾う。"""
+    tail = title.split("』")[-1] if "』" in title else title
+    if "準優勝" in tail:
+        return 2
+    if "優勝" in tail:
+        return 1
+    m = re.search(r"(\d+)\s*位", tail)
+    return int(m.group(1)) if m else None
+
+
+def is_result_article(title):
+    if "に出場" in title or "へ出場" in title or "を開催" in title:
+        return False
+    return bool("結果報告" in title or "優勝" in title
+                or re.search(r"』\s*[^『]{0,20}?\d+\s*位", title))
+
+
+def parse_result(article):
+    """
+    結果報告記事から順位を取り出す。
+
+    個人競技の記事は「ももちは、…最終順位25位にて大会を終えました。」のように
+    選手ごとに書かれているので、選手名で区切って個別の順位も拾う。
+    """
+    title, text = article["title"], article.get("text", "")
+
+    # 「ももちは…最終順位25位にて」「…進出したひぐちでしたが」のように書き方が揺れるので、
+    # 「その文に出てくる選手名がちょうど1人」なら以降はその選手の話とみなす。
+    # 順位を1つ拾ったら文脈をリセットし、取り違えるくらいなら付けない方に倒す。
+    per_player, current = [], None
+    names = article.get("persons", [])
+    for sentence in re.split(r"[。\n]", text):
+        s = sentence.strip()
+        if not s or s in names:
+            continue
+        found = [n for n in names if n in s]
+        if len(found) == 1:
+            current = found[0]
+        elif len(found) > 1:
+            current = None
+        place = _place_from_text(s)
+        if place is not None and current:
+            if not any(p["name"] == current for p in per_player):
+                per_player.append({"name": current,
+                                   "place": place,
+                                   "place_text": f"{place}位"})
+            current = None
+
+    overall = _place_from_title(title)
+    if overall is None and per_player:
+        # 個人競技は選手ごとに順位が違うので、代表値には最高順位を使う
+        overall = min(p["place"] for p in per_player)
+    if overall is None:
+        overall = _place_from_text(text)
+
+    if overall is None and not per_player:
+        return None
+    return {
+        "place": overall,
+        "place_text": f"{overall}位" if overall else None,
+        "players": per_player,
+        "source": "zeta",
+        "url": article["url"],
+    }
+
+
 # ---------------------------------------------------------------- Liquipedia 突き合わせ
 
 # 大会名の略称。Liquipedia と ZETA で表記が違うため展開してから比較する。
@@ -404,10 +491,17 @@ ABBREV = {
 
 
 def name_tokens(name):
-    s = re.sub(r"[^0-9a-zA-Zぁ-んァ-ヶ一-龥]+", " ", (name or "").lower())
+    # Pokémon -> Pokemon のようにアクセント記号を落としてから比較する
+    s = unicodedata.normalize("NFKD", (name or "").lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"[^0-9a-zぁ-んァ-ヶ一-龥]+", " ", s)
     out = set()
     for w in s.split():
-        out.update(ABBREV.get(w, w).split())
+        for part in ABBREV.get(w, w).split():
+            # Championship / Championships のような単複差を吸収する
+            if len(part) > 4 and part.endswith("s"):
+                part = part[:-1]
+            out.add(part)
     return out
 
 
@@ -423,6 +517,34 @@ def _span(event):
         return None, None
     return (event["schedule"][0]["date"],
             max(s.get("end") or s["date"] for s in event["schedule"]))
+
+
+def pick_event_for_result(events, division, tournament, when):
+    """
+    順位を紐づける大会を選ぶ。
+
+    シリーズ物(IJL 2025 Fall / IJL 2026 Summer など)は名前がよく似ているため、
+    名前だけで一致させると別の開催回の順位を取り違える。
+    結果の日付が大会の会期に収まっていることを必須条件にする。
+    """
+    if not when:
+        return None
+    best, best_sim = None, 0.0
+    for e in events:
+        if division not in e["divisions"]:
+            continue
+        start, end = _span(e)
+        if not start:
+            continue
+        # 結果は最終日付近の日付で登録されるため、後ろに少し余裕を持たせる
+        lo = (date.fromisoformat(start) - timedelta(days=3)).isoformat()
+        hi = (date.fromisoformat(end) + timedelta(days=14)).isoformat()
+        if not (lo <= when <= hi):
+            continue
+        sim = name_similarity(tournament, e["tournament"])
+        if sim > best_sim and sim >= 0.5:
+            best, best_sim = e, sim
+    return best
 
 
 def pick_event(events, division, tournament, when=None):
@@ -563,6 +685,37 @@ def merge_liquipedia(events, lp, roster_by_division):
                 "liquipedia": f"{t['start']}〜{t['end']}",
             })
 
+    # --- 3. 戦績(順位) ---
+    # 1つの大会に複数の戦績(予選1・予選2 など)が当たることがあるので、
+    # イベントごとに最新の日付のものだけを採用する。
+    by_event = {}
+    for a in lp.get("achievements", []):
+        target = pick_event_for_result(events, a["division"], a["tournament"], a["date"])
+        if target is None:
+            continue
+        key = id(target)
+        if key not in by_event or a["date"] > by_event[key][1]["date"]:
+            by_event[key] = (target, a)
+
+    for target, a in by_event.values():
+        ensure_lp(target, a["url"] or target.get("liquipedia", {}).get("url"), a["tournament"])
+        old = target.get("result")
+        if old and old.get("place") and old["place"] != a["place"]:
+            target["conflicts"].append({
+                "field": "place", "date": a["date"],
+                "zeta": old["place_text"] or f"{old['place']}位",
+                "liquipedia": a["place_text"],
+            })
+        target["result"] = {
+            "place": a["place"],
+            "place_text": a["place_text"],
+            # 選手ごとの順位は Liquipedia には無いので ZETA 側の情報を残す
+            "players": (old or {}).get("players", []),
+            "source": "liquipedia",
+            "url": a["url"],
+            "zeta_place_text": (old or {}).get("place_text") if old else None,
+        }
+
     for e in events:
         e["schedule"].sort(key=lambda s: (s["date"], s["time"] or "99:99"))
     return events
@@ -611,14 +764,31 @@ def main():
             "excerpt": a["excerpt"],
         })
 
-    # 「結果報告」記事が出ている大会は終了済みとしてマークする
-    reported = set()
+    # 結果報告記事から順位を取り出し、同じ大会の出場記事に紐づける。
+    # 「Pokémon Japan Championships 2026」のように部門をまたいで同名の大会があるため、
+    # 大会名だけでなく部門も一致することを条件にする。
+    results = []
     for a in articles:
-        if "結果報告" in a["title"]:
-            reported.add(tournament_name(a["title"]))
+        if not is_result_article(a["title"]):
+            continue
+        r = parse_result(a)
+        if not r:
+            continue
+        depts = [DEPT_ALIAS[d] for d in a["departments"] if d in DEPT_ALIAS]
+        depts += [d for d in departments_from_title(a["title"]) if d not in depts]
+        results.append({"tournament": tournament_name(a["title"]),
+                        "divisions": depts, "result": r})
+
     for e in events:
-        e["reported"] = e["tournament"] in reported
         e.setdefault("conflicts", [])
+        # 開催回違い(IJL 2025 Fall / 2026 Summer 等)を取り違えないよう大会名は完全一致で引く
+        hit = next((r for r in results
+                    if r["tournament"] == e["tournament"]
+                    and (not r["divisions"] or set(r["divisions"]) & set(e["divisions"]))), None)
+        e["result"] = hit["result"] if hit else None
+        e["reported"] = any(r["tournament"] == e["tournament"] for r in results)
+    print(f"    結果報告から順位を取得: {sum(1 for e in events if e.get('result'))}件"
+          f" / 結果報告記事 {len(results)}件")
 
     # 手動補完分(公式告知がまだ出ていない大会)を追加する
     extra_path = Path(__file__).with_name("extra_events.json")

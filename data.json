@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-07-29T20:03:26+09:00",
+ "generated_at": "2026-08-03T11:24:57+09:00",
  "source": "https://zetadivision.com/members",
  "liquipedia": {
-  "generated_at": "2026-07-29T20:03:26+09:00",
+  "generated_at": "2026-08-03T11:24:57+09:00",
   "team_pages": {
    "valorant": "https://liquipedia.net/valorant/ZETA_DIVISION",
    "overwatch": "https://liquipedia.net/overwatch/ZETA_DIVISION",
@@ -13,8 +13,8 @@
    "teamfighttactics": "https://liquipedia.net/teamfighttactics/ZETA_DIVISION",
    "identityv": "https://liquipedia.net/identityv/ZETA_DIVISION"
   },
-  "matches": 5,
-  "tournaments": 3
+  "matches": 1,
+  "tournaments": 2
  },
  "teams": [
   {
@@ -26,7 +26,7 @@
      "name": "SugarZ3ro",
      "role": "ATHLETE",
      "url": "https://zetadivision.com/players/sugarz3ro",
-     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_SugarZ3ro_square.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_SugarZ3ro_square.jpg.pagespeed.ce.IbIImvOdWA.jpg"
     },
     {
      "name": "Xdll",
@@ -38,7 +38,7 @@
      "name": "eKo",
      "role": "ATHLETE",
      "url": "https://zetadivision.com/players/eko",
-     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_eko_square.jpg.pagespeed.ce.DjMmoJtUaa.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_eko_square.jpg"
     },
     {
      "name": "Absol",
@@ -62,19 +62,19 @@
      "name": "ryota-",
      "role": "COACH",
      "url": "https://zetadivision.com/players/ryota",
-     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_ryota-_square-2.jpg.pagespeed.ce.wQM1vraToG.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_ryota-_square-2.jpg"
     },
     {
      "name": "gya9",
      "role": "ANALYST",
      "url": "https://zetadivision.com/players/gya9",
-     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_gya9_square.jpg.pagespeed.ce.Y0GiJnFGZ9.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2023/05/ZETADIVISION_gya9_square.jpg"
     },
     {
      "name": "mini",
      "role": "COACHING ADVISOR",
      "url": "https://zetadivision.com/players/mini",
-     "image": "https://zetadivision.com/wp-content/uploads/2025/10/xZETADIVISION_NO-IMAGE-ICON-1.jpg.pagespeed.ic.DDndGcHG0w.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2025/10/ZETADIVISION_NO-IMAGE-ICON-1.jpg"
     }
    ]
   },
@@ -83,6 +83,12 @@
    "name": "VALORANT ACADEMY",
    "kind": "team",
    "members": [
+    {
+     "name": "Falk",
+     "role": "ACADEMY ATHLETE",
+     "url": "https://zetadivision.com/players/falk",
+     "image": "https://zetadivision.com/wp-content/uploads/2024/04/ZETADIVISION_Falk_square-3.jpg"
+    },
     {
      "name": "hatto",
      "role": "ACADEMY ATHLETE",
@@ -142,7 +148,7 @@
      "name": "Shu",
      "role": "ATHLETE",
      "url": "https://zetadivision.com/players/shu",
-     "image": "https://zetadivision.com/wp-content/uploads/2026/02/ZETADIVISION_Shu_square.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2026/02/xZETADIVISION_Shu_square.jpg.pagespeed.ic.hp6R_GACLm.jpg"
     },
     {
      "name": "Viol2t",
@@ -166,7 +172,7 @@
      "name": "Twilight",
      "role": "COACH",
      "url": "https://zetadivision.com/players/twilight",
-     "image": "https://zetadivision.com/wp-content/uploads/2025/10/xZETADIVISION_NO-IMAGE-ICON-1.jpg.pagespeed.ic.DDndGcHG0w.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2025/10/ZETADIVISION_NO-IMAGE-ICON-1.jpg"
     }
    ]
   },
@@ -222,7 +228,7 @@
      "name": "Batman",
      "role": "ATHLETE",
      "url": "https://zetadivision.com/players/batman",
-     "image": "https://zetadivision.com/wp-content/uploads/2026/02/xZETADIVISION_Batman_square.jpg.pagespeed.ic._TJ9nCm8dK.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2026/02/ZETADIVISION_Batman_square.jpg"
     },
     {
      "name": "Mameshi",
@@ -362,7 +368,7 @@
      "name": "1LevUP",
      "role": "COACH",
      "url": "https://zetadivision.com/players/1levup",
-     "image": "https://zetadivision.com/wp-content/uploads/2024/06/xZETADIVISION_1LevUP_square-4.jpg.pagespeed.ic.q5L-n5Slr9.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2024/06/ZETADIVISION_1LevUP_square-4.jpg"
     }
    ]
   },
@@ -393,7 +399,7 @@
      "name": "bykn",
      "role": "CREATOR",
      "url": "https://zetadivision.com/players/bykn",
-     "image": "https://zetadivision.com/wp-content/uploads/2026/05/xZETADIVISION_bykn_square.jpg.pagespeed.ic.Rv8tGSVp3g.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2026/05/ZETADIVISION_bykn_square.jpg"
     }
    ]
   },
@@ -412,13 +418,13 @@
      "name": "ひぐち",
      "role": "ATHLETE",
      "url": "https://zetadivision.com/players/%e3%81%b2%e3%81%90%e3%81%a1",
-     "image": "https://zetadivision.com/wp-content/uploads/2025/04/ZETADIVISION_Higuchi_square-3.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2025/04/xZETADIVISION_Higuchi_square-3.jpg.pagespeed.ic.wpctWH3zXN.jpg"
     },
     {
      "name": "ヤマグチ",
      "role": "ATHLETE",
      "url": "https://zetadivision.com/players/%e3%83%a4%e3%83%9e%e3%82%b0%e3%83%81",
-     "image": "https://zetadivision.com/wp-content/uploads/2025/04/ZETADIVISION_YAMAGUCHI_square-1.jpg"
+     "image": "https://zetadivision.com/wp-content/uploads/2025/04/xZETADIVISION_YAMAGUCHI_square-1.jpg.pagespeed.ic.NkXdwSdxeB.jpg"
     },
     {
      "name": "MenaRD",
@@ -513,12 +519,6 @@
      "role": "ATHLETE",
      "url": "https://zetadivision.com/players/title",
      "image": "https://zetadivision.com/wp-content/uploads/2024/06/ZETADIVISION_title_square-4.jpg"
-    },
-    {
-     "name": "kes",
-     "role": "ATHLETE",
-     "url": "https://zetadivision.com/players/kes",
-     "image": "https://zetadivision.com/wp-content/uploads/2024/06/ZETADIVISION_kes_square-3.jpg"
     },
     {
      "name": "summertimer",
@@ -636,6 +636,88 @@
  ],
  "events": [
   {
+   "id": "46110",
+   "tournament": "Brawl Stars Championship 2026 August Monthly",
+   "title": "Brawl Stars部門 – 『Brawl Stars Championship 2026 August Monthly』に出場",
+   "divisions": [
+    "BRAWL STARS"
+   ],
+   "players": [
+    "Batman",
+    "Mameshi",
+    "Sitetampo",
+    "Sizuku"
+   ],
+   "schedule": [
+    {
+     "date": "2026-08-01",
+     "end": null,
+     "time": null,
+     "label": "2026年8月1日(土)",
+     "corrected": false,
+     "approx": false
+    },
+    {
+     "date": "2026-08-02",
+     "end": null,
+     "time": null,
+     "label": "2026年8月2日(日)",
+     "corrected": false,
+     "approx": false
+    },
+    {
+     "date": "2026-08-08",
+     "end": null,
+     "time": null,
+     "label": "2026年8月8日(土)",
+     "corrected": false,
+     "approx": false
+    }
+   ],
+   "streams": [
+    {
+     "url": "https://www.youtube.com/@brawlstarsjapan",
+     "label": "YouTube"
+    }
+   ],
+   "official": [
+    {
+     "url": "https://event.brawlstars.com/jp",
+     "label": "HP"
+    },
+    {
+     "url": "https://x.com/brawlstarsjp",
+     "label": "X"
+    }
+   ],
+   "player_links": [
+    {
+     "name": "Sizuku",
+     "channels": [
+      {
+       "url": "https://www.youtube.com/@sizukubs",
+       "label": "YouTube"
+      }
+     ]
+    },
+    {
+     "name": "Mameshi",
+     "channels": [
+      {
+       "url": "https://www.youtube.com/@mameshibs",
+       "label": "YouTube"
+      }
+     ]
+    }
+   ],
+   "source": "https://zetadivision.com/news/2026/08/01/46110",
+   "published": "2026-08-01",
+   "excerpt": "Brawl Stars部門が、8月1日(土)から8月8日(土)にかけて行われる『Brawl Stars Championship 2026 August Monthly』に出場いたします。 『Brawl Stars Championship 2026』は『Brawl Stars World Finals 2026』の出場をかけ、1年にわたって行われるオンラインの予選です。 Monthly QualifierとMonthly Finalsの2部で構成され、Monthly QualifierではDay 1にシングルエリミネーション方式にて上位16チームを決定し、Day 2にてシード権を持った16チームが合流しダブルエリミネーション方式でTOP8までの試合が行われます。Monthly FinalsにはMonthly Qualifierを突破した8チームが参加し、世界大会への出場権はMonthly",
+   "conflicts": [],
+   "result": null,
+   "reported": false
+  },
+  {
    "id": "45961",
    "tournament": "Esports World Cup 2026 – Street Fighter 6",
    "title": "STREET FIGHTER部門 – ひぐち, ヤマグチが『Esports World Cup 2026 – Street Fighter 6』に出場",
@@ -723,8 +805,15 @@
    "source": "https://zetadivision.com/news/2026/07/28/45961",
    "published": "2026-07-28",
    "excerpt": "STREET FIGHTER部門のひぐち, ヤマグチが、7月29日(水)から8月1日(土)に行われる『Esports World Cup 2026 – Street Fighter 6』(以下『EWC2026 – Street Fighter 6』)に出場いたします。 『EWC2026 – Street Fighter 6』は、フランス・パリで開催される、eスポーツ史上最大規模の祭典「Esports World Cup 2026」の一部として開催されます。 本大会は、世界各地の予選を勝ち抜いたトッププレイヤーたちが集結し、世界王者の称号と優勝賞金100万ドルをかけて激戦を繰り広げます。ひぐちは『Capcom Cup 12』、ヤマグチは『EVO Japan 2026』で出場権を獲得し、世界最強の座を目指します。 世界の強豪に挑む2人への応援をよろしくお願いします！ #ZETAWIN DETA",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 4,
+    "place_text": "4位",
+    "players": [],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/08/02/46095"
+   },
+   "reported": true
   },
   {
    "id": "46058",
@@ -764,12 +853,10 @@
     {
      "date": "2026-07-31",
      "end": null,
-     "time": "20:15",
-     "label": "2026年7月31日(金) 20:15~",
+     "time": "19:00",
+     "label": "2026年7月31日(金) 19:00~",
      "corrected": false,
-     "approx": false,
-     "source": "liquipedia",
-     "opponent": "TBD"
+     "approx": false
     },
     {
      "date": "2026-08-01",
@@ -831,22 +918,19 @@
    "source": "https://zetadivision.com/news/2026/07/28/46058",
    "published": "2026-07-28",
    "excerpt": "OVERWATCH部門が、7月29日(水)から8月2日(日)にかけてフランス・パリにて行われる『Overwatch Champions Series 2026 Midseason Championship』(以下『OWCS 2026 Midseason Championship』)に出場いたします。 『Overwatch Champions Series』は2024年1月にオーバーウォッチの新たな競技リーグとして始まった大会です。北アメリカ、ヨーロッパ・中東・北アフリカ、アジアのプレイヤーを対象とした国際競技サーキットとなっており、2026年シーズンも昨年に引き続き年3回の国際オフライン大会出場を目指して地域ごとのトーナメントを戦います。 『OWCS 2026 Midseason Championship』は年3回行われる国際オフライン大会の1つで『Esports World Cup 20",
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "liquipedia",
+    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
+    "zeta_place_text": null
+   },
    "reported": false,
-   "conflicts": [
-    {
-     "field": "time",
-     "date": "2026-07-31",
-     "zeta": "19:00",
-     "liquipedia": "20:15"
-    }
-   ],
    "liquipedia": {
     "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Midseason_Championship",
-    "tournament": "OWCS Midseason Championship",
-    "period": {
-     "start": "2026-07-29",
-     "end": "2026-08-02"
-    }
+    "tournament": "Overwatch Champions Series 2026 Midseason Championship"
    }
   },
   {
@@ -945,8 +1029,15 @@
    "source": "https://zetadivision.com/news/2026/07/24/45979",
    "published": "2026-07-24",
    "excerpt": "2XKO, GUILTY GEAR部門が、7月25日(土)から8月1日(土)に行われる『2XKO JAPAN SERIES CUP#5』に出場いたします。 『2XKO JAPAN SERIES』は、APAC最強を決める年間オープントーナメントシリーズです。本シリーズは年間で計8回のCupが開催され、4回ごとの成績や合計獲得Cup Pointsに応じて、Summer FinalsおよびWinter Finalsへの出場権が決まります。Summer Finalsでは惜しくも3位と優勝にあと一歩届かなかった2WINz Toshi, Haruは、Winter Finalsでリベンジをするためにも、今大会で優勝し、出場権獲得を目指します。また、ちゅららもCUP#1~CUP#4までの雪辱を晴らし、Winter Finalsへ進出するべく気合いを引き締め本大会へ挑みます。 後半戦に突入した2XKO JA",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/08/01/46010"
+   },
+   "reported": true
   },
   {
    "id": "45951",
@@ -1032,8 +1123,26 @@
    "source": "https://zetadivision.com/news/2026/07/23/45951",
    "published": "2026-07-23",
    "excerpt": "STREET FIGHTER部門のももち, じゃじいが、7月24日(金)から7月26日(日)に行われる『Esports World Cup 2026: Street Fighter 6 – LCQ』(以下『EWC2026 – Street Fighter 6 LCQ』)に出場いたします。 『EWC2026 – Street Fighter 6 LCQ』は、フランス・パリで開催される、eスポーツ史上最大規模の祭典『Esports World Cup 2026』(以下、EWC2026)の「Street Fighter 6」部門におけるラストチャンス予選です。 本大会は、これまでEWC2026本戦の出場権を得られなかった選手たちにとって最後のチャンスとなる大会です。世界中から集まった約270名の精鋭プレイヤーたちが、残された6枠の出場権をかけて激戦を繰り広げます。 EWCへの切符を賭けた、ももち",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 25,
+    "place_text": "25位",
+    "players": [
+     {
+      "name": "ももち",
+      "place": 25,
+      "place_text": "25位"
+     },
+     {
+      "name": "じゃじい",
+      "place": 65,
+      "place_text": "65位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/28/45996"
+   },
+   "reported": true
   },
   {
    "id": "45830",
@@ -1150,8 +1259,26 @@
    "source": "https://zetadivision.com/news/2026/07/20/45830",
    "published": "2026-07-20",
    "excerpt": "TEAMFIGHT TACTICS部門のtitle, summertimer, yatsuhashi, moriが、7月21日(火)から7月25日(土)にかけて、フランス・パリで行われる『Esports World Cup 2026』(以下『EWC』)に出場いたします。 『EWC』は、2026年7月6日(月)から8月23日(日)までフランス・パリを舞台で開催される世界最大級のeスポーツ国際祭典です。賞金総額7500万ドル以上を誇ります。本大会には、世界100ヵ国以上から200のクラブ、そして2,000人以上のトッププレイヤーが参戦。全24種類の競技タイトルを通じて、世界王者の称号をかけた激戦が展開されます。 本大会の試合形式は、1チーム4名が同一ロビーで競い合うチーム戦(4v4)を採用しています。各ゲーム終了時の順位に応じたポイント(1位:8pt~8位:1pt)が付与され、チーム内4名の合",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 2,
+    "place_text": "2位",
+    "players": [
+     {
+      "name": "title",
+      "place": 2,
+      "place_text": "2位"
+     },
+     {
+      "name": "summertimer",
+      "place": 8,
+      "place_text": "8位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/26/45940"
+   },
+   "reported": true
   },
   {
    "id": "45243",
@@ -1233,8 +1360,26 @@
    "source": "https://zetadivision.com/news/2026/07/18/45243",
    "published": "2026-07-18",
    "excerpt": "大乱闘スマッシュブラザーズ部門のTea, Gacktが、7月18日(土)から7月19日(日)にかけてメキシコにて行われる『S Factor X3』に出場いたします。 『S Factor X3』は、メキシコ・プエブラで開催されるスマブラSPの大型オフライン大会です。地元メキシコが誇るSparg0選手やMkLeo選手をはじめ中南米・北米・欧州のトッププレイヤーたちが集結するこの世界最高峰の激戦区に、Tea, Gacktの2名が招待選手として参戦します。 情熱あふれるメキシコのステージで戦う選手たちへ、熱い応援をよろしくお願いいたします！ #ZETAWIN DETAIL ■日程(日本時間) 2026年7月19日(日) 1:00~ 2026年7月20日(月) 6:00~ ■公式情報 HP X ■公式配信 Twitch1 Twitch2 ZETA DIVISION – LINK Tea – X / ",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 13,
+    "place_text": "13位",
+    "players": [
+     {
+      "name": "Gackt",
+      "place": 13,
+      "place_text": "13位"
+     },
+     {
+      "name": "Tea",
+      "place": 25,
+      "place_text": "25位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/21/45918"
+   },
+   "reported": true
   },
   {
    "id": "45876",
@@ -1341,8 +1486,9 @@
    "source": "https://zetadivision.com/news/2026/07/18/45876",
    "published": "2026-07-18",
    "excerpt": "EMOTORSPORTS部門が、7月18日(土)から2026年1月にかけて行われる『2026 AUTOBACS JEGT Supported by GRAN TURISMO GRAND PRIX Series』(以下『2026 AUTOBACS JEGT GRAND PRIX Series』)に出場いたします。 ｢グランツーリスモ７｣によるeモータースポーツ大会『AUTOBACS JEGT』は、国内最大級のeモータースポーツ大会として、賞金総額500万円をかけた公式シリーズです。｢GRAND PRIX Series｣と｢企業対抗戦｣に加え、GRAND PRIX Series昇格を目指す｢CHALLENGE LEAGUE｣が行われます。 今回出場する｢GRAND PRIX Series｣は、5名以上のJEGT認定ドライバーで構成された国内最強の10チームのみが参戦権を持つ、名実ともに最高峰の",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "45902",
@@ -1477,8 +1623,9 @@
    "source": "https://zetadivision.com/news/2026/07/17/45902",
    "published": "2026-07-17",
    "excerpt": "FORTNITE部門のMinipiyo, yuma, Koyotaが、7月18日(土)から8月2日(日)にかけて行われる『Fortnite Championship Series 2026 Major 2: Asia』に出場いたします。 『Fortnite Championship Series』(以下、FNCS)は幅広い年代に人気のあるオンラインゲーム「FORTNITE」のバトルロイヤルモードにて行われる公式競技大会であり、2024年ぶりにデュオ形式が復活しました。 Major 2はプレイインステージ、ヒートステージ、ラストチャンス予選、メジャー決勝の4段階に分かれており、Major 2の上位2組がオフラインの世界大会『Fortnite Global Championship 2026』への出場権を獲得します。 プレイインステージは2日にわたって実施され、ディビジョン1のデュオが参加可能",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "45229",
@@ -1518,22 +1665,18 @@
     {
      "date": "2026-07-30",
      "end": null,
-     "time": "20:00",
-     "label": "DAY 3 : 2026年7月30日(木) 20:00~ vs FS",
+     "time": "19:00",
+     "label": "DAY 3 : 2026年7月30日(木) 19:00~ vs FS",
      "corrected": false,
-     "approx": false,
-     "source": "liquipedia",
-     "opponent": "FULL SENSE"
+     "approx": false
     },
     {
      "date": "2026-08-02",
      "end": null,
-     "time": "20:00",
-     "label": "DAY 4 : 2026年8月2日(日) 20:00~ vs NS",
+     "time": "19:00",
+     "label": "DAY 4 : 2026年8月2日(日) 19:00~ vs NS",
      "corrected": false,
-     "approx": false,
-     "source": "liquipedia",
-     "opponent": "Nongshim RedForce"
+     "approx": false
     },
     {
      "date": "2026-08-08",
@@ -1658,20 +1801,7 @@
    "source": "https://zetadivision.com/news/2026/07/16/45229",
    "published": "2026-07-16",
    "excerpt": "VALORANT部門が、7月16日(木)から9月6日(日)にかけて行われる『VALORANT Champions Tour Pacific 2026 Stage 2』(以下『VCTP 2026 Stage 2』)に出場いたします。 『VCTP 2026 Stage 2』は『VALORANT Champions Tour Champions Shanghai(以下Champions Shanghai)』への出場権をかけて行われる大会です。本大会では『VCT Pacific 2026』に参加している12チームが6チームごとの2グループに振り分けられます。4週間にわたりBO3のシングルラウンドロビン形式で戦います。そしてそれぞれのグループの上位2チームがダイレクトにプレイオフに進みます。残りの8チームはプレイインステージに移動し、そこでChallengersリーグからの4チームと合流します。そし",
-   "reported": false,
    "conflicts": [
-    {
-     "field": "time",
-     "date": "2026-07-30",
-     "zeta": "19:00",
-     "liquipedia": "20:00"
-    },
-    {
-     "field": "time",
-     "date": "2026-08-02",
-     "zeta": "19:00",
-     "liquipedia": "20:00"
-    },
     {
      "field": "time",
      "date": "2026-08-08",
@@ -1685,6 +1815,8 @@
      "liquipedia": "2026-07-16〜2026-09-06"
     }
    ],
+   "result": null,
+   "reported": false,
    "liquipedia": {
     "url": "https://liquipedia.net/valorant/VCT/2026/Pacific_League/Stage_2",
     "tournament": "VCT Pacific: Stage 2",
@@ -1740,8 +1872,9 @@
    "source": "https://zetadivision.com/news/2026/07/12/45763",
    "published": "2026-07-12",
    "excerpt": "FC部門のナスリが、7月12日(日) に開催される『FC Pro World Championship Play-Ins』に出場いたします。 本大会は「EA SPORTS FC™ 26」の世界最高峰の大会『FC Pro 26 World Championship』への出場権をかけた重要な大会です。 世界各地から各リーグを勝抜いた強豪選手60名が6名ずつの10グループに分かれて戦い、各グループ上位4名がプレイオフへと進出。さらに、プレイオフで勝ち残った上位10名には『FC Pro 26 World Championship』の出場権が与えられます。 世界一を目指す熱い戦いに、ぜひご注目ください。 皆さまの温かい応援をよろしくお願いいたします！ #ZETAWIN DETAIL ■日程 2026年7月12日(日) ■公式情報 X ■公式配信 YouTube ZETA DIVISION – LIN",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "45628",
@@ -1799,8 +1932,21 @@
    "source": "https://zetadivision.com/news/2026/07/10/45628",
    "published": "2026-07-10",
    "excerpt": "TEAMFIGHT TACTICS部門のtitleが、7月10日(金)から7月12日(日)にかけて行われる『Space Gods Tactician’s Crown』(以下Tactician’s Crown)に出場いたします。 本大会は、AMER・EMEA・APAC・CNの4つの地域予選を勝ち上がった27名、および『TFT Pro Circuit』の優勝者やプロポイント予選を通過した13名の総勢40名が異なるロビーにシャッフルされ、Day 1, Day 2で計12ゲーム実施し上位8名がDay 3に進出します。Day 3のGrand Finalは「チェックメイト方式」となり、初めに20ポイントを獲得し、それ以降のゲームで1位を獲得したプレイヤーがチャンピオンとなります。 今回titleは、『Space Gods APAC Regional Finals』にて出場権を獲得いたしました。 約1年",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 10,
+    "place_text": "10位",
+    "players": [
+     {
+      "name": "title",
+      "place": 10,
+      "place_text": "10位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/13/45775"
+   },
+   "reported": true
   },
   {
    "id": "45720",
@@ -1886,8 +2032,9 @@
    "source": "https://zetadivision.com/news/2026/07/10/45720",
    "published": "2026-07-10",
    "excerpt": "TCG部門 SHADOWVERSEが、7月11日(土)から2027年1月24日(土)に行われる『Shadowverse Premier Series 26-27』(以下『Shadowverse PS 26-27』)に出場いたします。 『Shadowverse PS 26-27』は、『Shadowverse: Worlds Beyond』への完全移行に伴い、リーグの活性化と新たなスター選手の誕生、そして競技シーンだけでなくSNSや配信を通じた「発信力・ファンコミュニティとの交流」の強化を目的とした背景から、「Crazy Raccoon」「ZETA DIVISION」「MURASH GAMING」をはじめとする8チームが所属選手を公募オーディションおよびドラフト会議で選出して、年間を通じて行われるリーグ戦で年間王者の座と優勝賞金1億円を目指して熱戦を繰り広げる国内最高峰の新たなプロリーグです。",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "45658",
@@ -1920,8 +2067,9 @@
    "source": "https://zetadivision.com/news/2026/07/10/45658",
    "published": "2026-07-10",
    "excerpt": "STREET FIGHTER部門のひぐちが、国別対抗戦『Esports Nations Cup 2026』（以下『ENC2026』）日本代表に選出されたことをお知らせいたします。 『Esports Nations Cup』は、クラブチーム単位ではなく「国」を代表する選手たちで競い合う、世界最大級のeスポーツ国別対抗戦です。サウジアラビア・リヤドで開催され、100を超える国と地域が参加します。 STREET FIGHTER部門では24の国と地域が競い合います。このうち12の国と地域は、ENCランキング上位国として招待され、日本はランキング1位で見事出場枠を獲得しました。 また、出場選手についても過去の大会結果に基づくポイント集計により、各国から4名ずつが選出。世界ランキング8位(国内3位)のひぐちが、日本代表としての出場権を手にしました。 < Higuchi Message > 「日本代表と",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "45644",
@@ -2013,8 +2161,31 @@
    "source": "https://zetadivision.com/news/2026/07/09/45644",
    "published": "2026-07-09",
    "excerpt": "STREET FIGHTER部門のももち, ひぐち, じゃじいが、7月10日(金)から7月12日(日)にオーストラリア・メルボルンで行われる『BAM 16: Battle Arena Melbourne 16』に出場いたします。 本大会はCouchWarriorsが主催するオーストラリアで最も歴史ある大規模な格闘ゲームの祭典です。 数々の公式ワールドツアーが開催される南半球最大級のイベントとなっており、『STREET FIGHTER 6』の優勝者には『CAPCOM CUP 13』への出場権が与えられます。世界中の強豪はもちろん、日本国内からも数多くのトッププレイヤーが参戦する激戦必至の大会です。 『CAPCOM CUP 13』への切符をかけた熱い戦いにご期待ください！ #ZETAWIN DETAIL ■日程(日本時間) 2026年7月11日(土) 9:00~ 2026年7月12日(日) 1",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 13,
+    "place_text": "13位",
+    "players": [
+     {
+      "name": "ももち",
+      "place": 33,
+      "place_text": "33位"
+     },
+     {
+      "name": "じゃじい",
+      "place": 25,
+      "place_text": "25位"
+     },
+     {
+      "name": "ひぐち",
+      "place": 13,
+      "place_text": "13位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/16/45773"
+   },
+   "reported": true
   },
   {
    "id": "45607",
@@ -2180,8 +2351,15 @@
    "source": "https://zetadivision.com/news/2026/07/06/45607",
    "published": "2026-07-06",
    "excerpt": "APEX LEGENDS部門が、7月7日(月)から7月11日(土)に行われる『Apex Legends Global Series 2026: Split 1 Playoffs』(以下『ALGS26 S1 Playoffs』)に出場いたします。 『ALGS 2026 Split 1 Playoffs』は、年間を通じて3回行われる世界規模の国際オフライン大会の1つで、「北米（Americas）」、「EMEA（欧州・中東・アフリカ）」、「APAC North（北アジア）」、「APAC South（南アジア）」の各プロリーグを勝ち抜いた強豪チームに、前年度王者を加えた計40チームが一堂に会し、優勝を目指して戦います。『ALGS 2026 Split 1 Playoffs』で好成績を残したチームは、Split 1 における世界王者の称号や高額な賞金だけでなく、シーズン最終決戦であり最高峰の舞台であ",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 5,
+    "place_text": "5位",
+    "players": [],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/17/45857"
+   },
+   "reported": true
   },
   {
    "id": "45564",
@@ -2269,8 +2447,31 @@
    "source": "https://zetadivision.com/news/2026/07/04/45564",
    "published": "2026-07-04",
    "excerpt": "STREET FIGHTER部門のももち, ひぐち, じゃじいが、7月5日(日)に行われる『World Warrior 2026 – Japan #2』に出場いたします。 本大会は誰でも参加可能な「CAPCOM Pro Tour 2026」の一環として開催される、日本地域の予選大会です。 合計5回の通常大会と1回の決勝大会で構成されており、5大会のうち最も成績を残した3大会のポイントが累計され、ポイント上位8名が決勝大会へ進出します。また、通常5大会の合計ポイント順位が1位の選手と決勝大会優勝選手は『CAPCOM CUP 13』の出場権が与えられます。加えて、「Super Region」に指定されている日本大会に関しては 5大会総獲得ポイント1位の選手も『CAPCOM CUP 13』への出場権を獲得します。 静かな闘志を燃やす選手たちの活躍にご期待ください！ #ZETAWIN DETAIL",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 7,
+    "place_text": "7位",
+    "players": [
+     {
+      "name": "じゃじい",
+      "place": 97,
+      "place_text": "97位"
+     },
+     {
+      "name": "ももち",
+      "place": 25,
+      "place_text": "25位"
+     },
+     {
+      "name": "ひぐち",
+      "place": 7,
+      "place_text": "7位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/06/45581"
+   },
+   "reported": true
   },
   {
    "id": "45576",
@@ -2350,8 +2551,20 @@
    "source": "https://zetadivision.com/news/2026/07/04/45576",
    "published": "2026-07-04",
    "excerpt": "Brawl Stars部門が、7月4日(土)から7月18日(土)にかけて行われる『Brawl Stars Championship 2026 July Monthly』に出場いたします。 『Brawl Stars Championship 2026』は『Brawl Stars World Finals 2026』の出場をかけ、1年にわたって行われるオンラインの予選です。 Monthly QualifierとMonthly Finalsの2部で構成され、Monthly QualifierではDay 1にシングルエリミネーション方式にて上位16チームを決定し、Day 2にてシード権を持った16チームが合流しダブルエリミネーション方式でTOP8までの試合が行われます。Monthly FinalsにはMonthly Qualifierを突破した8チームが参加し、世界大会への出場権はMonthly ",
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "liquipedia",
+    "url": "https://liquipedia.net/brawlstars/Brawl_Stars_Championship/2026/Season_5/East_Asia/Monthly_Finals",
+    "zeta_place_text": null
+   },
    "reported": false,
-   "conflicts": []
+   "liquipedia": {
+    "url": "https://liquipedia.net/brawlstars/Brawl_Stars_Championship/2026/Season_5/East_Asia/Monthly_Finals",
+    "tournament": "Brawl Stars Championship 2026: July East Asia Monthly Finals"
+   }
   },
   {
    "id": "45545",
@@ -2434,8 +2647,9 @@
    "source": "https://zetadivision.com/news/2026/07/03/45545",
    "published": "2026-07-03",
    "excerpt": "2XKO部門の2WINz Toshi, Haruが、7月4日(土)から7月5日(日)に行われる『2XKO JAPAN SERIES Summer Finals』に出場いたします。 『2XKO JAPAN SERIES』は、APAC最強を決める年間オープントーナメントシリーズです。本シリーズは年間で計8回のCupが開催され、4回ごとの成績や合計獲得Cup Pointsに応じて、Summer FinalsおよびWinter Finalsへの出場権が決まります。2WINz Toshi, Haruは『2XKO JAPAN SERIES Cup#1』で見事優勝し、Summer Finalsへの出場権を獲得しました。アジア最強の座を賭けた強豪選手同士による一歩も譲らない激闘をお見逃しなく！ Summer Finals王者を目指す2WINz Toshi, Haruへの熱い応援をよろしくお願いいたします！",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "45203",
@@ -2593,8 +2807,41 @@
    "source": "https://zetadivision.com/news/2026/06/26/45203",
    "published": "2026-06-26",
    "excerpt": "2XKO, STREET FIGTER部門が、6月27日(土)から6月29日(月)にアメリカ・ラスベガス行われる『Evo 2026』に出場いたします。 『Evo 2026』は、格闘ゲーム界において最も長い歴史を持つ世界最大級の大会です。 今回は全12タイトルが競技種目に選出され、世界中のトッププレイヤーからまだ見ぬ強豪までが一堂に会します。 2XKOでは、Riot Games公認の「COMPETITIVE SERIES 2026」メジャー大会に指定。さらにSTREET FIGHTER 6では、優勝者に『Capcom Cup 13』および『Esports World Cup 2026』の出場権が、準優勝者にも『Esports World Cup 2026』の出場権が与えられます。 【2XKO 出場者】 2WINz Toshi 2WINz Haru 【STREET FIGHTER 6 出場者】",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 25,
+    "place_text": "25位",
+    "players": [
+     {
+      "name": "チョコブランカ",
+      "place": 257,
+      "place_text": "257位"
+     },
+     {
+      "name": "じゃじい",
+      "place": 257,
+      "place_text": "257位"
+     },
+     {
+      "name": "ももち",
+      "place": 97,
+      "place_text": "97位"
+     },
+     {
+      "name": "ひぐち",
+      "place": 65,
+      "place_text": "65位"
+     },
+     {
+      "name": "ヤマグチ",
+      "place": 25,
+      "place_text": "25位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/06/29/45410"
+   },
+   "reported": true
   },
   {
    "id": "44951",
@@ -2706,8 +2953,26 @@
    "source": "https://zetadivision.com/news/2026/06/25/44951",
    "published": "2026-06-25",
    "excerpt": "TEAMFIGHT TACTICS部門のtitle, summertimer, yatsuhashi, moriが、6月26日(金)から7月5日(日)にかけて行われる『Space Gods APAC Regional Finals』に出場いたします。 本大会の出場枠は、熾烈な競争を勝ち抜いた多岐にわたる地域の精鋭で構成されています。 まず、大会の初期段階となる「Play-Ins」では、『TFT Pro Circuit』から順位に基づく4名に加え、『Tactician’s Trials』のQualifier Pointsや各地域のLadder Points上位者を含めた計16名が参戦します。 続く、「Week 1」からは、Play-Insを勝ち抜いた8名に、『TFT Pro Circuit』からの12名、『Tactician’s Trials』の上位通過者やLadder Points上位者な",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 3,
+    "place_text": "3位",
+    "players": [
+     {
+      "name": "title",
+      "place": 3,
+      "place_text": "3位"
+     },
+     {
+      "name": "mori",
+      "place": 19,
+      "place_text": "19位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/07/06/45422"
+   },
+   "reported": true
   },
   {
    "id": "45102",
@@ -2755,8 +3020,9 @@
    "source": "https://zetadivision.com/news/2026/06/13/45102",
    "published": "2026-06-13",
    "excerpt": "FC部門のナスリが、6月13日(土)から6月14日(日)に行われる『FCS26 Asia Summer Final in JFAサッカー文化創造拠点 blue-ing!』に出場いたします。 本大会は、アジアNo.1のFC26プレイヤーを決める日本発の国際eスポーツ大会です。 「FCS26 Asia Summer Final」の優勝者には優勝トロフィーと賞金が贈与されます。本大会では東京ドームシティに位置する「JFAサッカー文化創造拠点 blue-ing!」を舞台にアジア各国のトッププレイヤーたちが集結し、激闘を繰り広げます。 「FCS26 Asia Winter Final」では惜しくも1位を逃したナスリ。 今回の「FCS26 Asia Summer Final」はリベンジマッチとして、アジア王者を目指します。 温かいご声援をよろしくお願いいたします。 #ZETAWIN DETAIL ■日",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "45076",
@@ -2854,8 +3120,9 @@
    "source": "https://zetadivision.com/news/2026/06/12/45076",
    "published": "2026-06-12",
    "excerpt": "2XKO, GUILTY GEAR部門が、6月13日(土)から6月20日(土)に行われる『2XKO JAPAN SERIES CUP#4』に出場いたします。 『2XKO JAPAN SERIES』は、APAC最強を決める年間オープントーナメントシリーズです。本シリーズは年間で計8回のCupが開催され、4回ごとの成績や合計獲得Cup Pointsに応じて、Summer FinalsおよびWinter Finalsへの出場権が決まります。今回のCUP#4は、Summer Finals前の最後を飾る重要な大会となります。前回からAPACの競合選手もエントリー可能となったこともあり、今大会はいつにも増して熱い試合が繰り広げられることが予想されます！ 王者奪還を目指す2WINz Toshi, HaruとSummer Finals出場を狙うちゅららへの熱い応援をよろしくお願いいたします！ #ZETAW",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "44966",
@@ -2931,8 +3198,9 @@
    "source": "https://zetadivision.com/news/2026/06/11/44966",
    "published": "2026-06-11",
    "excerpt": "TCG部門 POKÉMON CARD GAME まく(アライケイト)が、6月12日(金)から6月14日(日)にかけて行われる『2026 Pokémon North American International Championships』(以下『NAIC2026』)に出場いたします。 『NAIC2026』は、その年のポケモンのゲーム部門、カードゲーム部門、ポケモン GO部門、ポケモンユナイト部門の4部門が同時に競われる、シーズン最後にして最大規模の公式国際大会です。世界大会『Pokémon World Championships 2026』（以下『WCS2026』）の直前に開催される最終予選(ラストチャンス)としての側面も兼ね備えており、世界中から強豪プレイヤーたちがルイジアナ州ニューオーリンズに集結します。各リーグ(ジュニア・シニア・マスター)の最終順位上位4名には、『WCS2026』の",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "44891",
@@ -3023,8 +3291,9 @@
    "source": "https://zetadivision.com/news/2026/06/09/44891",
    "published": "2026-06-09",
    "excerpt": "STREET FIGHTER部門のももち, ひぐち, ヤマグチが、6月10日(水)から8月23日(日)にかけて行われる『第7期 TOPANGA CHAMPIONSHIP』に出場いたします。 本大会は株式会社CELLORB（旧TOPANGA）が主催する対戦格闘ゲームの個人リーグ戦です。 オンライン予選から始まり、BEGINNING STAGE、ADVANCED STAGEを経て、OFFLINE FINAL STAGEへと続きます。トーナメントとは違った長期戦が特徴的で、国内トップクラスのプレイヤーたちが優勝の座を目指して競い合います。 今回ZETA DIVISIONは招待枠として、ひぐちはBEGINNING STAGEから、ももち, ヤマグチはADVANCED STAGEから出場します。 ▲出場選手一覧 長期戦が生み出す極限の駆け引きと、進化する戦術をお見逃しなく！ #ZETAWIN DET",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "44759",
@@ -3104,8 +3373,9 @@
    "source": "https://zetadivision.com/news/2026/06/06/44759",
    "published": "2026-06-06",
    "excerpt": "Brawl Stars部門が、6月6日(土)から6月13日(土)にかけて行われる『Brawl Stars Championship 2026 June Monthly』に出場いたします。 『Brawl Stars Championship 2026』は『Brawl Stars World Finals 2026』の出場をかけ、1年にわたって行われるオンラインの予選です。 Monthly QualifierとMonthly Finalsの2部で構成され、Monthly QualifierではDay 1にシングルエリミネーション方式にて上位16チームを決定し、Day 2にてシード権を持った16チームが合流しダブルエリミネーション方式でTOP8までの試合が行われます。Monthly FinalsにはMonthly Qualifierを突破した8チームが参加し、世界大会への出場権はMonthly ",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "44636",
@@ -3168,8 +3438,21 @@
    "source": "https://zetadivision.com/news/2026/06/05/44636",
    "published": "2026-06-05",
    "excerpt": "GUILTY GEAR部門のちゅららが、6月6日(土)から6月7日(日)に韓国・ソウルで行われる『SOOP Super Tournament 2026』に出場いたします。 『SOOP Super Tournament 2026』は、韓国の配信プラットフォーム「SOOP」が主催する格闘ゲームを中心としたeスポーツ大会です。 今回の競技種目は、TEKKEN 8やGUILTY GEAR -STRIVE-に加えて2XKOなども追加され、複数の人気格闘ゲームタイトルが選ばれております。また、本大会はGUILTY GEAR-STRIVE-ではARC WORLD TOUR 2026-2027のゴールド+Tier、2XKOではChallenger大会と複数のタイトルで高いランクに認定されております。ちゅららは、GUILTY GEAR-STRIVE-に加えて、2XKOにも出場し世界の強豪選手達と鎬を競い合い",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 5,
+    "place_text": "5位",
+    "players": [
+     {
+      "name": "ちゅらら",
+      "place": 7,
+      "place_text": "7位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/06/08/44822"
+   },
+   "reported": true
   },
   {
    "id": "44089",
@@ -3255,8 +3538,21 @@
    "source": "https://zetadivision.com/news/2026/06/05/44089",
    "published": "2026-06-05",
    "excerpt": "STREET FIGHTER部門のひぐち, ヤマグチが、6月6日(土)から6月8日(月)にドミニカ共和国・サントドミンゴで行われる『BLINK RESPAWN 2026』に出場いたします。 本大会は、Blink Esports主催のオフラインeスポーツ大会です。 中南米におけるコミュニティの活性化と競技シーンの振興を掲げ、多数の人気タイトルでトーナメントを実施。初心者からプロレベルまでが一同に介する大規模な格闘ゲームの祭典です。また、本大会は『CAPCOM CUP 13』の予選を兼ねており、『STREET FIGHTER 6』の優勝者には同大会への出場権が与えられます。 世界の壁に挑み続けるZETA DIVISION STREET FIGHTER部門の応援をよろしくお願いします！ #ZETAWIN DETAIL ■日程(日本時間) 2026年6月6日(土) 7:00~ 2026年6月7日(",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 5,
+    "place_text": "5位",
+    "players": [
+     {
+      "name": "ヤマグチ",
+      "place": 33,
+      "place_text": "33位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/06/08/44882"
+   },
+   "reported": true
   },
   {
    "id": "44747",
@@ -3482,8 +3778,9 @@
    "source": "https://zetadivision.com/news/2026/06/05/44747",
    "published": "2026-06-05",
    "excerpt": "第五人格部門が、6月6日(土)から行われる『Identity V Japan League 2026 Summer』に出場いたします。 『Identity V Japan League』は日本における第五人格の最大規模のリーグであり、『Call of the Abyss』(以下、COA)ワールド決勝トーナメント戦への出場権をかけた重要な登竜門ともなっています。 夏季IJLレギューラーシーズンでは8チームが14日間に渡って激突。BO3の総当たり形式で全チームと2試合ずつ対戦します。 ZETA DIVISIONの初戦は6月6日(土)14:00~に行われます。 ▲レギュラーシーズン大会スケジュール 夏季IJLレギューラーシーズンを突破した上位6チームはプレイオフに進出し、COAワールド決勝トーナメント戦への出場権を得るためにポイントを競い合います。 IJLの王座奪還、またグランドスラム達成を目標",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "44206",
@@ -3543,8 +3840,15 @@
    "source": "https://zetadivision.com/news/2026/06/05/44206",
    "published": "2026-06-05",
    "excerpt": "TCG部門 POKÉMON CARD GAME まく(アライケイト)が、6月6日(土)から6月7日(日)にかけて行われる『Pokémon Japan Championships 2026』(以下『PJCS2026』)に出場いたします。 『PJCS2026』は、その年のポケモンのゲーム部門、カードゲーム部門、ポケモン GO部門、ポケモンユナイト部門の4部門の日本一を決定する国内最高峰の公式大会です。世界大会『Pokémon World Championships 2026』(以下『WCS2026』)の日本代表決定戦を兼ねており、カードゲーム部門では全国のチャンピオンズリーグやシティリーグを勝ち抜いた精鋭たちが集結します。各リーグ(ジュニア・シニア・マスター)の最終順位上位4名には渡航費補助ありの『WCS2026』の招待出場権が与えられるほか、マスターリーグでは最終順位上位64名、ジュニア・シ",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/06/08/44979"
+   },
+   "reported": true
   },
   {
    "id": "44205",
@@ -3647,8 +3951,20 @@
    "source": "https://zetadivision.com/news/2026/06/05/44205",
    "published": "2026-06-05",
    "excerpt": "POKÉMON UNITE部門が、6月6日(土)から6月7日(日)にかけて行われる『Pokémon Japan Championships 2026』(以下『PJCS2026』)に出場いたします。 『PJCS2026』は、その年のポケモンのゲーム部門、カードゲーム部門、ポケモン GO部門、ポケモンユナイト部門の4部門の日本一を決定する国内最高峰の公式大会です。世界大会『Pokémon World Championships 2026』(以下『WCS2026』)の日本代表決定戦を兼ねており、ポケモンユナイト部門の試合は6月6日(土)に開催されます。4月から5月にかけて開催された日本地域予選①、日本地域予選②、日本地域最終予選の計3大会の結果に基づき、ポイントランキング上位6チームと、最終予選の優勝・準優勝2チームの計8チームが本大会の出場権を獲得しました。本大会はシングルエリミネーショントー",
+   "conflicts": [],
+   "result": {
+    "place": 5,
+    "place_text": "5〜8位",
+    "players": [],
+    "source": "liquipedia",
+    "url": "https://liquipedia.net/pokemon/Pokemon_Championships/National/Japan/2026/UNITE",
+    "zeta_place_text": null
+   },
    "reported": true,
-   "conflicts": []
+   "liquipedia": {
+    "url": "https://liquipedia.net/pokemon/Pokemon_Championships/National/Japan/2026/UNITE",
+    "tournament": "Pokemon UNITE Championship Series 2026 - Japan Championship"
+   }
   },
   {
    "id": "44618",
@@ -3736,8 +4052,9 @@
    "source": "https://zetadivision.com/news/2026/06/04/44618",
    "published": "2026-06-04",
    "excerpt": "TEAMFIGHT TACTICS部門のtitle, summertimer, yatsuhashi, moriが、6月5日(金)から6月7日(日)にかけて行われる『TPC APAC Anima Cup』に出場いたします。 本大会は、Set17のトップ32名が集結するエリートトーナメントです。 最初の2日間で計12試合を行い、獲得ポイントに応じて最終日のステージへ進出するプレイヤーを決定します。最終日には、最大8試合にわたる激戦が繰り広げられます。 ここでの成績に応じて、プレイヤーはProポイントを獲得します。Regional Finalsのシードはこのポイントによって決定されます。 今Set最後のTPCトーナメントとなります。Regional Finals、そしてその先にあるTactician’s Crownへ向けて、一戦一戦を全力で戦い抜きます。応援よろしくお願いいたします！ #ZET",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "44707",
@@ -3853,8 +4170,20 @@
    "source": "https://zetadivision.com/news/2026/06/04/44707",
    "published": "2026-06-04",
    "excerpt": "OVERWATCH部門が、6月5日(金)から7月12日(日)にかけて行われる『Overwatch Champions Series 2026 KOREA Stage 2』(以下、『OWCS 2026 KOREA Stage 2』)に出場いたします。 『Overwatch Champions Series』は2024年1月にオーバーウォッチの新たな競技リーグとして始まった大会です。北アメリカ、ヨーロッパ・中東・北アフリカ、アジアのプレイヤーを対象とした国際競技サーキットとなっており、2026年シーズンも昨年に引き続き年3回の国際オフライン大会出場を目指して地域ごとのトーナメントを戦います。 『OWCS 2026 KOREA Stage 2』は3つのステージで構成され、本大会には『OWCS 2026 KOREA Stage 1』上位6チームに加えてOpen Qualifierから勝ち上がった3",
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "liquipedia",
+    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+    "zeta_place_text": null
+   },
    "reported": false,
-   "conflicts": []
+   "liquipedia": {
+    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_2/Korea",
+    "tournament": "Overwatch Champions Series 2026 - Korea Stage 2"
+   }
   },
   {
    "id": "44560",
@@ -3949,8 +4278,21 @@
    "source": "https://zetadivision.com/news/2026/05/28/44560",
    "published": "2026-05-28",
    "excerpt": "FORTNITE部門のMinipiyo, yuma, Koyotaが、5月30日(土)から5月31日(日)にかけて行われる『Fortnite Champion Series 2026 Major 1 Summit』に出場いたします。 『Fortnite Champion Series 2026 Major 1 Summit』は、幅広い年代に人気を誇るオンラインゲーム「FORTNITE」のバトルロイヤルモードで行われる、デュオ形式の公式競技大会です。 各地域の予選を勝ち抜いた世界中のトッププレイヤーがドイツ・デュッセルドルフに集結し、熱戦を繰り広げます。 本大会は「Upper Bracket」「Lower Bracket」「Grand Finals」の3ステージに分かれており、上位15組がオフラインの世界大会『Fortnite Global Championship 2026』への出場権を獲",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 2,
+    "place_text": "2位",
+    "players": [
+     {
+      "name": "Minipiyo",
+      "place": 2,
+      "place_text": "2位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/06/01/44637"
+   },
+   "reported": true
   },
   {
    "id": "44290",
@@ -4018,8 +4360,21 @@
    "source": "https://zetadivision.com/news/2026/05/23/44290",
    "published": "2026-05-23",
    "excerpt": "大乱闘スマッシュブラザーズ部門のTeaが、5月24日(日)から5月25日(月)にかけてアメリカにて行われる『Comicpalooza Fight Club 2026』に出場いたします。 『Comicpalooza Fight Club 2026』は、アメリカ・テキサス州ヒューストンで行われるスマブラSPのオフライン大会です。テキサス最大級のポップカルチャーフェス「Comicpalooza」内で行われる本トーナメントには、日本からTea, Asimo選手が招待枠で出場し、世界各国からSonix選手やPeabnut選手、MuteAce選手などのトッププレイヤーたちが集結します。 世界の舞台で最高のパフォーマンスを発揮し、頂点を目指すTeaの活躍にご期待ください！ #ZETAWIN DETAIL ■日程(日本時間) 2026年5月24日(日) 4:00~ 2026年5月25日(月) 3:00~ ",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 3,
+    "place_text": "3位",
+    "players": [
+     {
+      "name": "Tea",
+      "place": 3,
+      "place_text": "3位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/28/44474"
+   },
+   "reported": true
   },
   {
    "id": "44370",
@@ -4093,8 +4448,21 @@
    "source": "https://zetadivision.com/news/2026/05/22/44370",
    "published": "2026-05-22",
    "excerpt": "TEAMFIGHT TACTICS部門のkesが、5月23日(土)から6月7日(日)にかけて行われる『Space Gods APAC Tactician’s Trials Ⅱ』に出場いたします。 本大会は各地域で開催される公式トーナメントです。Traialsスナップショットや各サブリージョントーナメントで出場権を獲得した、総勢256名のプレイヤーが集結します。 本トーナメントはセットごとに計2回開催され、2週間にわたり合計5日間に及ぶ熱戦が繰り広げられます。出場者たちは賞金、そして世界大会への切符をかけた次なるステップである『Regional Finals』への進出枠をかけて競い合います。 最終成績における上位8名には、『Space Gods APAC Regional Finals Week 1』への出場権が与えられます。 今回kesは、Trialsスナップショットで出場権を獲得しました",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 7,
+    "place_text": "7位",
+    "players": [
+     {
+      "name": "kes",
+      "place": 7,
+      "place_text": "7位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/06/08/44512"
+   },
+   "reported": true
   },
   {
    "id": "43498",
@@ -4184,8 +4552,26 @@
    "source": "https://zetadivision.com/news/2026/05/22/43498",
    "published": "2026-05-22",
    "excerpt": "STREET FIGHTER部門のももち, ひぐちが、5月23日(土)から5月25日(月)にアメリカ・シカゴで行われる『COMBO BREAKER 2026』に出場いたします。 本大会は初心者から上級者まであらゆるプレイヤーが参加する大規模な格闘ゲームの祭典です。STREET FIGHTER 6だけでなく、様々な人気格闘ゲームのトーナメントが行われ、世界中からトッププレイヤー達が集結します。またSTREET FIGHTER 6の優勝者は『CAPCOM CUP 13』出場権及び『Esports World Cup 2026』出場権、準優勝者は『Esports World Cup 2026』出場権が与えられます。 世界の強豪に挑む2人への応援をよろしくお願いします！ #ZETAWIN DETAIL ■日程(日本時間) 2026年5月23日(土) 0:00~ 2026年5月24日(日) 0:00",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 33,
+    "place_text": "33位",
+    "players": [
+     {
+      "name": "ももち",
+      "place": 33,
+      "place_text": "33位"
+     },
+     {
+      "name": "ひぐち",
+      "place": 33,
+      "place_text": "33位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/26/44432"
+   },
+   "reported": true
   },
   {
    "id": "44031",
@@ -4277,8 +4663,26 @@
    "source": "https://zetadivision.com/news/2026/05/21/44031",
    "published": "2026-05-21",
    "excerpt": "OVERWATCH部門が、5月22日(金)から5月24日(日)にかけて日本・立川市にて行われる『Overwatch Champions Series 2026 Champions Clash』(以下『OWCS 2026 Champions Clash』)に出場いたします。 『Overwatch Champions Series』は2024年1月にオーバーウォッチの新たな競技リーグとして始まった大会です。北アメリカ、ヨーロッパ・中東・北アフリカ、アジアのプレイヤーを対象とした国際競技サーキットとなっており、2026年シーズンも昨年に引き続き年3回の国際オフライン大会出場を目指して地域ごとのトーナメントを戦います。 『OWCS 2026 Champions Clash』は年3回行われる国際オフライン大会の1つで、「OWCS ASIA」、「OWCS CHINA」、「OWCS NA」、「OWCS ",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 3,
+    "place_text": "3位",
+    "players": [
+     {
+      "name": "Mealgaru",
+      "place": 3,
+      "place_text": "3位"
+     }
+    ],
+    "source": "liquipedia",
+    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+    "zeta_place_text": "3位"
+   },
+   "reported": true,
+   "liquipedia": {
+    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Champions_Clash",
+    "tournament": "Overwatch Champions Series 2026 Champions Clash"
+   }
   },
   {
    "id": "44324",
@@ -4370,8 +4774,21 @@
    "source": "https://zetadivision.com/news/2026/05/21/44324",
    "published": "2026-05-21",
    "excerpt": "TEAMFIGHT TACTICS部門のtitle, summertimer, yatsuhashi, moriが、5月22日(金)から5月24日(日)にかけて行われる『TPC APAC Dark Star Cup』に出場いたします。 本大会は、SET17のトップ32名が集結するエリートトーナメントです。 最初の2日間で計12試合を行い、獲得ポイントに応じて最終日のステージへ進出するプレイヤーを決定します。最終日には、最大8試合にわたる激戦が繰り広げられます。 ここでの成績に応じて、プレイヤーはProポイントを獲得します。Regional Finalsのシードはこのポイントによって決定されます。 また、TPC第2回目となる本大会は、地域ごとのペアを組んで戦う、特別な「クロスリージョン形式」で、開催されます。大会の全行程を通じてこの形式が採用され、すべてのロビー編成にはドラフト方式が導入され",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 4,
+    "place_text": "4位",
+    "players": [
+     {
+      "name": "mori",
+      "place": 4,
+      "place_text": "4位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/25/44461"
+   },
+   "reported": true
   },
   {
    "id": "43979",
@@ -4442,8 +4859,15 @@
    "source": "https://zetadivision.com/news/2026/05/15/43979",
    "published": "2026-05-15",
    "excerpt": "2XKO部門が、5月16日(土)にフランスのパリで行われる『Red Bull Knockout 2026』に出場いたします。 『Red Bull Knockout 2026』は、世界中から選抜された8つの国と地域（2人1組）を代表する選手が、2v2のタッグチーム形式で対戦するRed Bull主催のDuo限定の招待制大会です。本イベントでは、普段はSoloとしてプレイする世界各国の競合選手が手を組み出場します。普段からDuoとしてプレイしている2WINz Toshi, Haruは、このDuo大会で実力を発揮するべく世界の競合相手に気合を入れて挑みます。 世界最強のDuoであることを証明するために本大会へ挑む、2WINz Toshi, Haruの応援をよろしくお願いいたします！ #ZETAWIN DETAIL ■日程(日本時間) 2026年5月16日(土) 21:30~ ■公式情報 HP ■公",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/17/44279"
+   },
+   "reported": true
   },
   {
    "id": "44165",
@@ -4523,8 +4947,15 @@
    "source": "https://zetadivision.com/news/2026/05/15/44165",
    "published": "2026-05-15",
    "excerpt": "Brawl Stars部門が、5月15日(金)から5月17日(日)にかけて行われる『Brawl Cup』に出場いたします。 『Brawl Cup』は『Brawl Stars Championship 2026』のミッドシーズンイベントとして位置づけられています。 5月15日(金)から17日(日)までの3日間、ドイツ・ベルリンのUber Eats Music Hallにて実施されます。 賞金は昨年の倍額となる総額$1000,000がチームの成績により分配されます。また、優勝チームには所属地域に対して追加のWorld Finals（世界大会）枠、準優勝チームには、所属地域に対して追加の世界大会への出場枠をかけたLCQ（Last Chance Qualifier）への出場枠が与えられるという特別な特典もあります。 「ZETA DIVISION」が拠点を置く東アジア地域からは『Brawl Cup』",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 3,
+    "place_text": "3位",
+    "players": [],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/23/44296"
+   },
+   "reported": true
   },
   {
    "id": "43726",
@@ -4616,8 +5047,21 @@
    "source": "https://zetadivision.com/news/2026/05/14/43726",
    "published": "2026-05-14",
    "excerpt": "TEAMFIGHT TACTICS部門のtitle, summertimer, yatsuhashi, moriが、5月15日(金)から5月17日(日)にかけて行われる『EWC26 Teamfight Tactics Closed Qualifier – APAC』に出場いたします。 『EWC26 Teamfight Tactics Closed Qualifier – APAC』は、2026年夏にサウジアラビアのリヤドで開催される『Esports World Cup 2026』のTFT部門に向けたAPAC地域の公式予選です。 本ステージでは、「Open Qualifier」を勝ち抜いたチームが参戦し、本戦出場をかけたダブルエリミネーション方式(Bo3)のトーナメントが行われます。本ステージの上位3チームが『Esports World Cup2026』本戦への出場権を獲得。また、惜しくも4",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 2,
+    "place_text": "2位",
+    "players": [
+     {
+      "name": "title",
+      "place": 2,
+      "place_text": "2位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/18/44224"
+   },
+   "reported": true
   },
   {
    "id": "43982",
@@ -4823,8 +5267,9 @@
    "source": "https://zetadivision.com/news/2026/05/10/43982",
    "published": "2026-05-10",
    "excerpt": "VALORANT部門が、5月11日(月)から5月31日(日)かけてに行われる『VALORANT at ROAD TO EWC 26: Online Qualifier – Pacific』に出場いたします。 『VALORANT at ROAD TO EWC 26: Online Qualifier – Pacific』は2026年夏にサウジアラビアのリヤドで開催される『Esports World Cup 2026』のVALORANT部門に向けたPacific地域の公式予選です。 本大会は、2つの予選ステージで構成されています。第一段階となるPhase 1では、4チームによるダブルエリミネーションが行われます。全試合がBo3で実施され、勝ち抜いた上位1チームのみが、次戦Phase 2への進出権を獲得します。 続くPhase 2では、Phase 1を勝ち抜いたチームが参戦し、本戦出場をかけたダ",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "43417",
@@ -4909,8 +5354,9 @@
    "source": "https://zetadivision.com/news/2026/05/09/43417",
    "published": "2026-05-09",
    "excerpt": "STREET FIGHTER部門のももち, ひぐち, ヤマグチが、5月10日(日)に行われる『World Warrior 2026 – Japan #1』に出場いたします。 本大会は誰でも参加可能な「CAPCOM Pro Tour 2026」の一環として開催される、日本地域の予選大会です。 合計5回の通常大会と1回の決勝大会で構成されており、5大会のうち最も成績を残した3大会のポイントが累計され、ポイント上位8名が決勝大会へ進出します。また、通常5大会の合計ポイント順位が1位の選手と決勝大会優勝選手は『CAPCOM CUP 13』の出場権が与えられます。加えて、「Super Region」に指定されている日本大会に関しては 5大会総獲得ポイント1位の選手も『CAPCOM CUP 13』への出場権を獲得します。 今年も始まる熱い戦いをお見逃しなく！ #ZETAWIN DETAIL ■日程(日",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "43972",
@@ -4958,8 +5404,9 @@
    "source": "https://zetadivision.com/news/2026/05/09/43972",
    "published": "2026-05-09",
    "excerpt": "FC部門のナスリが、5月9日(土)に行われる『第5回FCコミュニティシリーズ26 決勝大会inららぽーと安城』に出場いたします。 『第5回FCコミュニティシリーズ26 決勝大会inららぽーと安城』は、「EA SPORTS FC™ 26」における日本最大級のコミュニティ大会です。予選を勝ち上がった8名の選手が4名ずつのグループに分かれ、各グループを勝ち上がった4名が決勝トーナメントで激突します。本大会はららぽーと安城で実施予定。ナスリはGROUP Aで出場いたします。 皆さまの温かい応援をよろしくお願いいたします！ #ZETAWIN DETAIL ■日程 2026年5月9日(土) 12:00~ ■公式情報 X ■公式配信 YouTube ZETA DIVISION – LINK ナスリ – X / YouTube <div",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "43519",
@@ -5011,8 +5458,9 @@
    "source": "https://zetadivision.com/news/2026/05/08/43519",
    "published": "2026-05-08",
    "excerpt": "TCG部門 POKÉMON CARD GAME まく(アライケイト)が、5月9日(土)から5月10日(日)にかけて行われる『ポケモンカードゲーム チャンピオンズリーグ2026 愛知 May』に出場いたします。 『ポケモンカードゲーム チャンピオンズリーグ2026』は日本全国の主要都市で開催される数千人規模のプレイヤーが集まる国内最大級の大型公式大会です。世界大会となる『ポケモンワールドチャンピオンシップス2026』(以下『WCS2026』)や、日本一を決める『ポケモンジャパンチャンピオンシップス2026』(以下『PJCS2026』)への出場権をかけた戦いが繰り広げられ、愛知で行われる本大会が2026リーグの締めくくりとなります。各リーグ(ジュニア・シニア・マスター・オープン)の最終順位上位4名は『WCS2026』の出場権と次年度『チャンピオンズリーグ2027』全大会の優先出場権を、マスター",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "43733",
@@ -5104,8 +5552,9 @@
    "source": "https://zetadivision.com/news/2026/05/07/43733",
    "published": "2026-05-07",
    "excerpt": "TEAMFIGHT TACTICS部門のtitle, summertimer, yatsuhashi, moriが、5月8日(金)から5月10日(日)にかけて行われる『TPC APAC Stargazer Cup』に出場いたします。 本大会は、SET17のトップ32名が集結するエリートトーナメントです。 最初の2日間で計12試合を行い、獲得ポイントに応じて最終日のステージへ進出するプレイヤーを決定します。最終日には、最大8試合にわたる激戦が繰り広げられます。 ここでの成績に応じて、プレイヤーはProポイントを獲得します。Regional Finalsのシードはこのポイントによって決定されます。 Set 17最初のTPC、そしてEWC挑戦と大きな戦いが続きます。過酷な連戦となりますが、皆様の声援を力に変えて戦い抜きます。引き続き応援よろしくお願いいたします！ #ZETAWIN DETAIL ",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "43711",
@@ -5189,8 +5638,20 @@
    "source": "https://zetadivision.com/news/2026/05/04/43711",
    "published": "2026-05-04",
    "excerpt": "OVERWATCH部門が、5月5日(火)から5月10日(日)に行われる『Overwatch Champions Series 2026 ASIA Stage 1』(以下、OWCS 2026 ASIA Stage 1)に出場いたします。 『Overwatch Champions Series』は2024年1月にオーバーウォッチの新たな競技リーグとして始まった大会です。北アメリカ、ヨーロッパ・中東・北アフリカ、アジアのプレイヤーを対象とした国際競技サーキットとなっており、2026年シーズンも昨年に引き続き年3回の国際オフライン大会出場を目指して地域ごとのトーナメントを戦います。 アジア地域では韓国・日本・太平洋地域の3つの地域ごとに大会が開催されます。 各地域を勝ち抜いた「OWCS JAPAN」上位3チーム、「OWCS PACIFIC」上位1チーム、「OWCS KOREA」上位4チームの計8チ",
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "liquipedia",
+    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+    "zeta_place_text": null
+   },
    "reported": false,
-   "conflicts": []
+   "liquipedia": {
+    "url": "https://liquipedia.net/overwatch/Overwatch_Champions_Series/2026/Asia/Stage_1/Korea",
+    "tournament": "Overwatch Champions Series 2026 - Korea Stage 1"
+   }
   },
   {
    "id": "43541",
@@ -5307,8 +5768,31 @@
    "source": "https://zetadivision.com/news/2026/05/02/43541",
    "published": "2026-05-02",
    "excerpt": "大乱闘スマッシュブラザーズ部門のあcola, Tea, Gackt, らるが、5月3日(日)から5月5日(火・祝)にかけて千葉県・幕張メッセ 国際展示場 8ホールで開催される『篝火#15』に出場いたします。 『篝火#15』は有志メンバーにより開催されるオフラインの大型コミュニティ大会で、15回目の開催となる今回は会場も参加者数も過去最大規模となっております。2,800名以上のプレイヤーがエントリーしており、観戦者も合わせると4,000名以上が参加予定です。 国内外のトップ層に加え、オンラインで高い実績を持つオフライン未経験者も多数エントリーしています。多様な背景を持つ実力者が揃うことで、例年以上の盛り上がりが期待されます。 記念すべき大一番に全身全霊で挑む選手たちへの熱い応援をお願いいたします！ #ZETAWIN DETAIL ■日程 2026年5月3日(日) 12:00~ 2026年5月",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [
+     {
+      "name": "Tea",
+      "place": 13,
+      "place_text": "13位"
+     },
+     {
+      "name": "らる",
+      "place": 17,
+      "place_text": "17位"
+     },
+     {
+      "name": "Gackt",
+      "place": 65,
+      "place_text": "65位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/05/43771"
+   },
+   "reported": true
   },
   {
    "id": "43018",
@@ -5519,8 +6003,26 @@
    "source": "https://zetadivision.com/news/2026/04/30/43018",
    "published": "2026-04-30",
    "excerpt": "2XKO, GUILTY GEAR, STREET FIGHTER, CREATOR部門が5月1日(金)から5月3日(日)に行われる『EVO Japan 2026』に出場いたします。 本大会はアメリカで毎年開催される格闘ゲーム大会、「Evolution Championship Series (EVO)」の理念を受け継いだ国内最大級のオープン大会です。2XKO, GUILTY GEAR -STRIVE-, STREET FIGHTER 6の他に様々なタイトルのトーナメントが実施され、世界中のトッププレイヤーからまだ見ぬ強豪までが一堂に会します。 巨大なトーナメントを勝ち抜き、自分の実力を証明すべく全力で挑みます。 応援よろしくお願いいたします！ #ZETAWIN 【2XKO 出場者】 2WINz Toshi 2WINz Haru ちゅらら takera 【GUILTY GEAR -STRI",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 129,
+    "place_text": "129位",
+    "players": [
+     {
+      "name": "チョコブランカ",
+      "place": 513,
+      "place_text": "513位"
+     },
+     {
+      "name": "ももち",
+      "place": 129,
+      "place_text": "129位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/03/43667"
+   },
+   "reported": true
   },
   {
    "id": "43264",
@@ -5592,8 +6094,21 @@
    "source": "https://zetadivision.com/news/2026/04/24/43264",
    "published": "2026-04-24",
    "excerpt": "大乱闘スマッシュブラザーズ部門のあcolaが、4月25日(土)から4月27日(月)にアメリカ・ラスベガスで開催される『LVL UP EXPO 2026』に出場いたします。 本大会は大乱闘スマッシュブラザーズ以外に複数タイトルのトーナメントが行われるオフライン大会です。 Sparg0選手やZomba選手といった世界各国の強豪選手をはじめ、ドラ右選手やミーヤー選手など日本のトッププレイヤー達も出場を予定しており、非常にハイレベルな大会となることが予想されます。 あcolaへの応援をよろしくお願いします！ #ZETAWIN DETAIL ■日程(日本時間) 2026年4月25日(土) 6:00~ 2026年4月26日(日) 4:00~ 2026年4月27日(月) 3:00~ ■公式配信 Twitch ■公式情報 X HP ZETA DIVISION – LINK あcola – X / YouT",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 3,
+    "place_text": "3位",
+    "players": [
+     {
+      "name": "あcola",
+      "place": 3,
+      "place_text": "3位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/04/28/43545"
+   },
+   "reported": true
   },
   {
    "id": "43400",
@@ -5685,8 +6200,21 @@
    "source": "https://zetadivision.com/news/2026/04/23/43400",
    "published": "2026-04-23",
    "excerpt": "TEAMFIGHT TACTICS部門のtitle, summertimer, yatsuhashi, moriが、4月24日(金)から4月26日(日)にかけて行われる『EWC26 Teamfight Tactics Online Qualifier – APAC』に出場いたします。 『EWC26 Teamfight Tactics Online Qualifier – APAC』は、2026年夏にサウジアラビアのリヤドで開催される『Esports World Cup 2026』のTFT部門に向けたAPAC地域の公式予選です。 本大会は、2つの予選ステージで構成されています。 第一段階となる「Open Qualifier」では、EWC Team RankingおよびLeague Pointsの上位66チームが選考対象となります。そのうち上位2チームは次戦「Closed Qualifier」",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 2,
+    "place_text": "2位",
+    "players": [
+     {
+      "name": "mori",
+      "place": 2,
+      "place_text": "2位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/04/27/43663"
+   },
+   "reported": true
   },
   {
    "id": "43172",
@@ -5791,8 +6319,36 @@
    "source": "https://zetadivision.com/news/2026/04/17/43172",
    "published": "2026-04-17",
    "excerpt": "大乱闘スマッシュブラザーズ部門のあcola, Tea, Gackt, らるが、4月18日(土)から4月19日(日)にかけて東京都立産業貿易センター浜松町館で開催される『DELTA×西武撃 Open』に出場いたします。 『DELTA×西武撃 Open』はDELTA運営事務局および西武撃設営チームにより共同開催されるオフラインのコミュニティ大会で、エントリー数500名以上という国内屈指の規模を誇ります。全国のトッププレイヤーがこぞって参戦する、大変熱量の高いトーナメントとして注目されています。 国内最高峰の精鋭達に挑む選手の勇姿をお見逃しなく！ #ZETAWIN DETAIL ■日程 2026年4月18日(土) 11:30~ 2026年4月19日(日) 10:30~ ■公式情報 HP X ■公式配信 YouTube1 YouTube2 YouTube3 ZETA DIVISION – LINK",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 5,
+    "place_text": "5位",
+    "players": [
+     {
+      "name": "あcola",
+      "place": 5,
+      "place_text": "5位"
+     },
+     {
+      "name": "Tea",
+      "place": 13,
+      "place_text": "13位"
+     },
+     {
+      "name": "Gackt",
+      "place": 33,
+      "place_text": "33位"
+     },
+     {
+      "name": "らる",
+      "place": 5,
+      "place_text": "5位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/04/21/43419"
+   },
+   "reported": true
   },
   {
    "id": "43231",
@@ -5980,8 +6536,21 @@
    "source": "https://zetadivision.com/news/2026/04/09/43231",
    "published": "2026-04-09",
    "excerpt": "第五人格部門が、4月10日(金)から5月5日(火)にかけて行われる『Call of the Abyss Ⅸ』(以下『COAⅨ』)に出場いたします。 『COAⅨ』は世界中の各地域から予選を勝ち上がってきたチームが一堂に会する、第五人格の競技シーンでも最大級の世界大会です。 ZETA DIVISIONは日本のプロリーグである『IdentityV Japan League』に参戦しており、『Identity V Japan League 2025 Fall』にて優勝したため、『COAⅨ』ワールド決勝トーナメントへの出場権を獲得しました。 ​ 今年はグループ戦及びトーナメント戦ともに、中国・上海市で開催されます。 グループ戦では抽選で振り分けられた各ブロックから上位3チームがトーナメント戦へと進出いたします。 トーナメント戦ではグループ戦を勝ち上がった12チームが世界一の座をかけて争います。 抽選",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 3,
+    "place_text": "3位",
+    "players": [
+     {
+      "name": "DoLisu",
+      "place": 3,
+      "place_text": "3位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/05/06/43874"
+   },
+   "reported": true
   },
   {
    "id": "43181",
@@ -6108,8 +6677,21 @@
    "source": "https://zetadivision.com/news/2026/04/06/43181",
    "published": "2026-04-06",
    "excerpt": "FORTNITE部門のMinipiyo, yuma, Koyotaが、4月6日(月)から4月26日(日)にかけて行われる『Fortnite Championship Series 2026 Major 1: Asia』に出場いたします。 『Fortnite Championship Series』(以下、FNCS)は幅広い年代に人気のあるオンラインゲーム「FORTNITE」のバトルロイヤルモードにて行われる公式競技大会であり、2024年ぶりにデュオ形式が復活しました。 Major 1はプレイインステージ、ヒートステージ、ラストチャンス予選、メジャー決勝の4段階に分かれており、Major 1の上位3組がオフラインの世界大会『Fortnite Champion Series 2026 Major 1 Summit』への出場権を獲得します。 プレイインステージは2日にわたって実施され、ディビジョ",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 3,
+    "place_text": "3位",
+    "players": [
+     {
+      "name": "Minipiyo",
+      "place": 3,
+      "place_text": "3位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/04/27/43580"
+   },
+   "reported": true
   },
   {
    "id": "43122",
@@ -6189,8 +6771,9 @@
    "source": "https://zetadivision.com/news/2026/04/05/43122",
    "published": "2026-04-05",
    "excerpt": "Brawl Stars部門が、4月5日(日)から4月11日(土)にかけて行われる『Brawl Stars Championship 2026 April Monthly』に出場いたします。 『Brawl Stars Championship 2026』は『Brawl Stars World Finals 2026』の出場をかけ、1年にわたって行われるオンラインの予選です。 Monthly QualifierとMonthly Finalsの2部で構成され、Monthly QualifierではDay 1にシングルエリミネーション方式にて上位16チームを決定し、Day 2にてシード権を持った16チームが合流しダブルエリミネーション方式でTOP8までの試合が行われます。Monthly FinalsにはMonthly Qualifierを突破した8チームが参加し、世界大会への出場権はMonthly",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "42988",
@@ -6323,8 +6906,27 @@
    "source": "https://zetadivision.com/news/2026/04/04/42988",
    "published": "2026-04-04",
    "excerpt": "POKÉMON UNITE部門が、4月5日(日)から5月24日(日)にかけて行われる『Pokémon UNITE World Championship 2026 日本地域予選』(以下『WCS2026 日本地域予選』)に出場いたします。 『WCS2026 日本地域予選』は『Pokémon UNITE World Championship 2026』へと繋がる『ポケモンジャパンチャンピオンシップス2026」』(以下『PJCS2026』)への出場権をかけて行われる大会です。本大会では、ゲーム内オンライン予選を使用した日本地域予選①・②と、日本地域最終予選の計3回が開催されます。 日本地域予選①・②ではDAY 1(ゲーム内大会予選)とDAY 2(オンライン本戦)の2日構成となり、DAY 1はゲーム内大会機能を使用したオンライン形式で開催。日本国内から参加した上位64チームがDAY 2への進出権を獲",
+   "conflicts": [
+    {
+     "field": "place",
+     "date": "2026-05-05",
+     "zeta": "3位",
+     "liquipedia": "2位"
+    }
+   ],
+   "result": {
+    "place": 2,
+    "place_text": "2位",
+    "players": [],
+    "source": "liquipedia",
+    "url": "https://liquipedia.net/pokemon/Pokemon_Championships/National/Japan/2026/UNITE/Qualifier_2",
+    "zeta_place_text": "3位"
+   },
    "reported": true,
-   "conflicts": []
+   "liquipedia": {
+    "url": "https://liquipedia.net/pokemon/Pokemon_Championships/National/Japan/2026/UNITE/Qualifier_2",
+    "tournament": "Pokemon UNITE Championship Series 2026 - Japan: Qualifier 2"
+   }
   },
   {
    "id": "42693",
@@ -6478,8 +7080,15 @@
    "source": "https://zetadivision.com/news/2026/04/03/42693",
    "published": "2026-04-03",
    "excerpt": "APEX LEGENDS部門が、4月4日(土)から6月7日(日)に行われる『Apex Legends Global Series 2026: Split 1 Pro League – APAC North』(以下『ALGS26 S1 PL – APAC North』)に出場いたします。 『ALGS26 S1 PL – APAC North』は、世界大会である『Apex Legends Global Series: 2026 Split 1 Playoffs』(以下『ALGS26 S1 Playoffs』)への出場権をかけて4月4日(土)から6月7日(日)まで行われる公式プロリーグです。本大会は、前年度の実績に基づき招待されたチームと、『Apex Legends Global Series 2026: Online Open – APAC North』(以下『ALGS26 Online Op",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 1,
+    "place_text": "1位",
+    "players": [],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/06/07/44642"
+   },
+   "reported": true
   },
   {
    "id": "43014",
@@ -6539,8 +7148,9 @@
    "source": "https://zetadivision.com/news/2026/04/02/43014",
    "published": "2026-04-02",
    "excerpt": "TCG部門 POKÉMON CARD GAME まく(アライケイト)が、2025年9月13日(土)から5月31日(日)にかけて行われる『2026 Pokémon Regional Championships』に出場いたします。 『2026 Pokémon Regional Championships』は8月にサンフランシスコで開催予定の『Pokémon World Championships 2026』(以下『WCS2026』)への出場権や賞金を懸けて戦う、世界各地で開催される大規模な公式大会シリーズです。各地で開催される大会の優勝者は、年間ポイント（CP/日本は対象外）に関わらず『WCS2026』の出場権を獲得します。 まく(アライケイト)の直近の試合は、4月3日(金)から4月5日(日)アメリカ合衆国オーランドにて行われます。 ZETA DIVISION加入後の初陣となる大会、自身の新た",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "42897",
@@ -6714,8 +7324,9 @@
    "source": "https://zetadivision.com/news/2026/04/02/42897",
    "published": "2026-04-02",
    "excerpt": "VALORANT部門が、4月3日(金)から5月17日(日)にかけて行われる『VALORANT Champions Tour Pacific 2026 Stage 1』(以下『VCTP 2026 Stage 1』)に出場いたします。 『VCTP 2026 Stage 1』は『VALORANT Champions Tour Masters London(以下Masters London)』への出場権をかけて行われる大会です。本大会では『VCT Pacific 2026』に参加している12チームが6チームごとの2グループに振り分けられます。グループはキックオフイベントでの成績に基づきます。チームは各グループ内でシングルラウンドロビンで戦い、各試合はBO3です。上位8チームがステージ1のプレイオフに進出します。 プレイオフに進出した8チームはダブルエリミネーションで戦い、全試合はBO3で行われます",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "42825",
@@ -6763,8 +7374,9 @@
    "source": "https://zetadivision.com/news/2026/03/29/42825",
    "published": "2026-03-29",
    "excerpt": "FC部門のナスリが、3月29日(日)に開催される『第4回FCコミュニティシリーズ26 決勝大会in羽田エアポートガーデン』に出場いたします。 『第4回FCコミュニティシリーズ26 決勝大会in羽田エアポートガーデン』は、「EA SPORTS FC™ 26」における日本最大級のコミュニティ大会です。予選を勝ち上がった8名の選手が4名ずつのグループに分かれ、各グループを勝ち上がった4名が決勝トーナメントで激突します。本大会は羽田エアポートガーデンで実施予定。ナスリはGROUP Aで出場いたします。 皆さまの温かい応援をよろしくお願いいたします！ #ZETAWIN DETAIL ■日程 2025年3月29日(日) 12:00~ ■公式情報 X ■公式配信 YouTube ZETA DIVISION – LINK ナスリ – X / YouTube <div",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "42558",
@@ -6862,8 +7474,9 @@
    "source": "https://zetadivision.com/news/2026/03/27/42558",
    "published": "2026-03-27",
    "excerpt": "2XKO, GUILTY GEAR部門が、3月28日(土)から4月4日(土)に行われる『2XKO JAPAN SERIES CUP #2』に出場いたします。 『2XKO JAPAN SERIES』は、日本最強を決める年間オープントーナメントシリーズです。本シリーズは年間で計8回のCupが開催され、4回ごとの成績や合計獲得Cup Pointsに応じて、Summer FinalsおよびWinter Finalsへの出場権が決まります。前回のCUP#1で見事優勝し、Summer Finalsへの挑戦権を勝ち取った2WINz Toshi, Haruは連覇を目指し、本大会に挑みます。また、GUILTY GEAR部門のちゅららも、2WINzに続きSummer Finalsへの切符を掴むべく本大会へ参戦し、まずはTop 8入賞を狙います。 連覇を目指す2WINz Toshi, HaruとSummer F",
-   "reported": false,
-   "conflicts": []
+   "conflicts": [],
+   "result": null,
+   "reported": false
   },
   {
    "id": "42512",
@@ -6935,8 +7548,21 @@
    "source": "https://zetadivision.com/news/2026/03/26/42512",
    "published": "2026-03-26",
    "excerpt": "STREET FIGHTER部門のひかるが、3月27日(金)から3月29日(日)にイギリス・バーミンガムで行われる『DreamHack Birmingham 2026』に出場いたします。 本大会は、複数のゲームタイトルが一同に会する大規模なeスポーツフェスティバルです。 欧州の精鋭をはじめ、世界各地から100名を超えるトッププレイヤーが集結。上位2名には、サウジアラビアで開催される『Esports World Cup 2026』への出場権が与えられます。 世界の舞台で戦うひかるの応援をよろしくお願いします！ #ZETAWIN DETAIL ■日程(日本時間) 2026年3月27日(金) 21:00~ 2026年3月28日(土) 19:00~ 2026年3月29日(日) 19:00~ ■公式情報 HP X ■公式配信 Twitch ZETA DIVISION – LINK ひかる – X /",
-   "reported": true,
-   "conflicts": []
+   "conflicts": [],
+   "result": {
+    "place": 25,
+    "place_text": "25位",
+    "players": [
+     {
+      "name": "ひかる",
+      "place": 25,
+      "place_text": "25位"
+     }
+    ],
+    "source": "zeta",
+    "url": "https://zetadivision.com/news/2026/03/30/42850"
+   },
+   "reported": true
   },
   {
    "id": "manual-idv-ijl2026summer-finals",
@@ -6958,12 +7584,9 @@
    "schedule": [
     {
      "date": "2026-07-31",
-     "time": "18:00",
-     "label": "DAY 1 : 2026年7月31日(金)",
-     "corrected": false,
-     "source": "liquipedia",
-     "opponent": "QT DIG",
-     "approx": false
+     "time": null,
+     "label": "DAY 1 : 2026年7月31日(金) ※開始時刻未発表",
+     "corrected": false
     },
     {
      "date": "2026-08-01",
@@ -6997,11 +7620,7 @@
    "reported": false,
    "manual": true,
    "note": "日程は ZETA 公式の物販告知記事から。各日の開始時刻は未発表。",
-   "conflicts": [],
-   "liquipedia": {
-    "url": "https://liquipedia.net/identityv/IJL/2026/Summer#Playoffs",
-    "tournament": "IJL 2026 Summer - Playoffs"
-   }
+   "conflicts": []
   },
   {
    "id": "manual-unite-worlds-2026",
