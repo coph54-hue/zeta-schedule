@@ -83,6 +83,9 @@ Liquipedia は User-Agent に用途と連絡先を入れることを求めてい
 - Netlify: Site configuration → Environment variables に `LIQUIPEDIA_CONTACT` を登録
 - 未設定のときはリポジトリ URL を指す既定値が使われる
 
+start.gg を使う場合は同じ場所に `STARTGG_TOKEN` を登録する（任意）。
+**トークンはコミットしないこと**（`.gitignore` で `startgg.json` と `.startgg_token` を除外済み）。
+
 連絡先には公開して構わない窓口（リポジトリの URL や Issues ページ）を入れておけばよい。
 
 ## 画面
@@ -156,6 +159,45 @@ Liquipedia 側のページ名が ZETA の表記と違う選手（`ももち`→`
 
 `Category:Upcoming Tournaments` には終わった大会が残っていることがあるので、
 ページ名に過年度が入っているものは本文取得の前に落としている。
+
+### start.gg（格闘ゲーム部門・任意）
+
+格闘ゲームの大会はほぼ start.gg でエントリーを受け付けるため、
+**ZETA公式の告知よりも Liquipedia の出場者一覧よりも早く**「誰がどの大会に登録したか」が分かる。
+実際 CEO 2026 の SF6 部門は Liquipedia にまだ出場者が載っていない。
+
+使うには **start.gg の個人用アクセストークン（無料）** が要る。
+
+```bash
+open https://start.gg/admin/profile/developer
+```
+
+```bash
+export STARTGG_TOKEN=あなたのトークン && cd ~/claude/zeta-schedule && python3 startgg.py --check
+```
+
+`--check` はトークンの疎通、`videogameId` の解決、大会一覧の取得までを確認する。
+問題なければ `scrape.py` が自動的に start.gg も見るようになる。
+**トークンが無いときは何もせずスキップする**ので、設定しなくてもパイプライン全体は動く。
+
+| コマンド | 内容 |
+| --- | --- |
+| `python3 startgg.py --check` | トークンとクエリの疎通確認 |
+| `python3 startgg.py --games` | タイトル名から `videogameId` を解決 |
+| `python3 startgg.py` | 出場が見つかった大会を一覧表示 |
+| `python3 scrape.py --no-startgg` | start.gg を使わずに生成 |
+
+対象タイトルと部門の対応は `startgg.py` の `GAMES`。
+`videogameId` は Street Fighter 6 / Guilty Gear Strive / スマブラSP は既定値を入れてあり、
+2XKO のように未設定のものは起動時に名前から解決する。
+
+判定は「エントリー名が `ZETA | ...` で始まる」「参加者の prefix が ZETA」
+「ゲーマータグが ZETA の選手名と一致」のいずれか。
+
+> **注意:** start.gg の GraphQL は認証必須で、公開ページ側の埋め込み JSON には
+> 大会の日付までしか入っておらず出場者一覧は含まれない。つまりトークン無しでは
+> この用途には使えない。`startgg.py` はトークンを用意して
+> `--check` を通すまで実際のレスポンスで検証されていない点に注意。
 
 ### それでも漏れる場合
 
@@ -277,6 +319,7 @@ TEAMFIGHT TACTICS は EWC など一部がチーム戦形式だが、通常は個
 scrape.py                     ZETA公式 + 手動補完 + Shadowverse + Liquipedia を突き合わせ → data.json
 liquipedia.py                 Liquipedia API クライアント（単体実行で liquipedia.json も出せる）
 shadowverse.py                Shadowverse Premier Series 公式サイトの日程取得（単体実行可）
+startgg.py                    start.gg のエントリー取得（STARTGG_TOKEN がある時だけ動く）
 build.py                      公開用の静的サイトを dist/ に出力
 data.json                     生成物: 部門・メンバー・大会・日程・配信URL・相違記録（要コミット）
 extra_events.json             手動補完する大会（公式告知が出るまでのつなぎ）

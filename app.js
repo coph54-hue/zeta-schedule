@@ -170,6 +170,7 @@ function schedRow(e, s, todayStr) {
   }
   if (s.source === "liquipedia") label.appendChild(el("span", "src-tag", "Liquipedia"));
   else if (s.source === "shadowverse") label.appendChild(el("span", "src-tag", "リーグ公式"));
+  else if (s.source === "startgg") label.appendChild(el("span", "src-tag sgg", "start.gg"));
   li.appendChild(label);
   return li;
 }
@@ -236,9 +237,11 @@ function eventCard(e, { showDivision = false, player = null } = {}) {
   if (badge) top.appendChild(badge);
   else top.appendChild(statusBadge(e));
   if (e.manual) top.appendChild(el("span", "badge badge-manual", "外部ソース"));
-  if (e.shadowverse) top.appendChild(el("span", "badge badge-lp", "リーグ公式"));
+  if (e.from_startgg) top.appendChild(el("span", "badge badge-sgg", "start.gg"));
+  else if (e.shadowverse) top.appendChild(el("span", "badge badge-lp", "リーグ公式"));
   else if (e.from_liquipedia) top.appendChild(el("span", "badge badge-lp", "Liquipedia"));
   else if (e.liquipedia) top.appendChild(el("span", "badge badge-lp", "Liquipedia照合済"));
+  if (e.startgg && !e.from_startgg) top.appendChild(el("span", "badge badge-sgg", "start.gg照合済"));
   card.appendChild(top);
 
   const players = resolvePlayers(e);
@@ -377,7 +380,8 @@ function renderUpcoming(root) {
         a.href = e.source; a.target = "_blank"; a.rel = "noopener";
         title.appendChild(a);
         if (e.manual) title.appendChild(el("span", "badge badge-manual", " 外部ソース"));
-        if (e.shadowverse) title.appendChild(el("span", "badge badge-lp", " リーグ公式"));
+        if (e.from_startgg) title.appendChild(el("span", "badge badge-sgg", " start.gg"));
+        else if (e.shadowverse) title.appendChild(el("span", "badge badge-lp", " リーグ公式"));
         else if (e.liquipedia) title.appendChild(el("span", "badge badge-lp",
           e.from_liquipedia ? " Liquipedia" : " Liquipedia照合済"));
         main.appendChild(title);

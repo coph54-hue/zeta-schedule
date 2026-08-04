@@ -335,6 +335,8 @@ main { padding: 24px 20px 60px; }
 .badge-manual { background: #2b2418; color: #e0b268; border: 1px solid #4a3c22; }
 .badge-div { background: #1f2937; color: #9fc4e8; }
 .badge-lp { background: #16323a; color: #6fd3e8; border: 1px solid #24505c; }
+.badge-sgg { background: #2a1f3d; color: #b79cf0; border: 1px solid #45356b; }
+.src-tag.sgg { color: #b79cf0; border-color: #45356b; }
 
 .meta-chip.lp { color: #6fd3e8; border-color: #24505c; }
 

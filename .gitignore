@@ -10,3 +10,7 @@ liquipedia.json
 .DS_Store
 __pycache__/
 *.pyc
+
+# start.gg の取得結果 (トークンが必要。API キーは絶対にコミットしない)
+startgg.json
+.startgg_token

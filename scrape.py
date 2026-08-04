@@ -807,6 +807,67 @@ def merge_liquipedia(events, lp, roster_by_division):
     return events
 
 
+def merge_startgg(events, sg, roster_by_division):
+    """
+    start.gg のエントリー情報を反映する。
+
+    格闘ゲームは start.gg のエントリーが最も早く出るため、
+    ZETA公式にも Liquipedia にも載っていない出場をここで拾える。
+    """
+    for p in sg.get("participation", []):
+        divisions = [p["division"]]
+        target = pick_event_for_participation(
+            events, divisions, p["tournament"], p["url"], p["start"], p["end"])
+
+        if target is not None:
+            target.setdefault("conflicts", [])
+            target.setdefault("startgg", {"url": p["url"], "event": p["event"]})
+            if p["players"] and not target["players"]:
+                target["players"] = p["players"]
+            for st in p["streams"]:
+                if not any(s["url"] == st["url"] for s in target["streams"]):
+                    target["streams"].append(dict(st, label=f"{st['label']} (start.gg)"))
+            if not any(o["url"] == p["url"] for o in target["official"]):
+                target["official"].append({"url": p["url"], "label": "start.gg"})
+            covered = any(s["date"] <= p["end"] and (s.get("end") or s["date"]) >= p["start"]
+                          for s in target["schedule"])
+            if not covered:
+                target["schedule"].append({
+                    "date": p["start"],
+                    "end": p["end"] if p["end"] != p["start"] else None,
+                    "time": p.get("start_time"),
+                    "label": "start.gg のエントリー一覧に掲載",
+                    "corrected": False, "approx": False, "source": "startgg",
+                })
+            continue
+
+        events.append({
+            "id": f"sgg-{re.sub(r'[^a-z0-9]+', '-', p['url'].lower())[-60:]}",
+            "tournament": p["tournament"],
+            "title": f"{p['division']}部門 – 『{p['tournament']}』",
+            "divisions": divisions,
+            "players": p["players"] or roster_by_division.get(p["division"], []),
+            "schedule": [{
+                "date": p["start"],
+                "end": p["end"] if p["end"] != p["start"] else None,
+                "time": p.get("start_time"),
+                "label": p["event"] + (f"（{p['location']}）" if p.get("location") else ""),
+                "corrected": False, "approx": False, "source": "startgg",
+            }],
+            "streams": list(p["streams"]),
+            "official": [{"url": p["url"], "label": "start.gg"}],
+            "player_links": [],
+            "source": p["url"],
+            "published": None,
+            "excerpt": "start.gg のエントリー一覧から検出。",
+            "reported": False, "result": None,
+            "from_startgg": True,
+            "startgg": {"url": p["url"], "event": p["event"]},
+            "conflicts": [],
+        })
+    return events
+
+
 def merge_shadowverse(events, sv, roster_by_division):
     """
     Shadowverse Premier Series の公式サイトの日程を反映する。
@@ -972,6 +1033,22 @@ def main():
         except Exception as e:                                  # noqa: BLE001
             print(f"  ! Shadowverse の取得に失敗しました: {e}", file=sys.stderr)
 
+    # start.gg (格闘ゲームのエントリー)。STARTGG_TOKEN が無ければ何もしない
+    sg_info = None
+    if "--no-startgg" not in sys.argv:
+        try:
+            import startgg
+            sg = startgg.collect(ttl=0 if "--force" in sys.argv else startgg.CACHE_TTL)
+            if sg.get("enabled"):
+                print("[+] start.gg のエントリーを確認中 ...")
+                merge_startgg(events, sg, roster)
+                sg_info = {"participation": len(sg["participation"])}
+                print(f"    {len(sg['participation'])}件の出場を検出")
+            else:
+                print(f"[-] start.gg はスキップ（{sg.get('reason')}）")
+        except Exception as e:                                  # noqa: BLE001
+            print(f"  ! start.gg の取得に失敗しました: {e}", file=sys.stderr)
+
     # Liquipedia を突き合わせる(食い違いは Liquipedia 側を採用)
     lp_info = None
     if "--no-liquipedia" not in sys.argv:
@@ -994,6 +1071,7 @@ def main():
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "source": f"{BASE}/members",
         "liquipedia": lp_info,
+        "startgg": sg_info,
         "teams": teams,
         "events": events,
     }

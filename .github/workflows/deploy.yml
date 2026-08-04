@@ -45,6 +45,8 @@ jobs:
           # Liquipedia は User-Agent に連絡先を求めている。
           # リポジトリの Settings > Secrets に LIQUIPEDIA_CONTACT を登録しておく。
           LIQUIPEDIA_CONTACT: ${{ secrets.LIQUIPEDIA_CONTACT || github.repositoryUrl }}
+          # start.gg のトークン(任意)。未設定なら start.gg は自動でスキップされる。
+          STARTGG_TOKEN: ${{ secrets.STARTGG_TOKEN }}
         run: |
           # 定期実行と、手動実行で scrape を選んだときだけ取得し直す。
           # push のときはコミット済みの data.json をそのまま使う。
