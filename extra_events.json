@@ -1,11 +1,34 @@
 {
  "_comment": [
-  "ZETA DIVISION 公式ニュースにまだ『〜に出場』記事が出ていないが、",
-  "外部の一次情報で出場が確定している大会を手動で補う。",
-  "公式記事が出た時点で scrape.py 側のデータが優先されるよう、",
-  "app.js は同名の大会があればこちらを表示しない。"
+  "ZETA公式ニュースにも Liquipedia の出場者一覧にもまだ載っていないが、",
+  "出場が分かっている大会を手動で補う。",
+  "同名の大会が自動取得側に現れたらそちらが優先される(scrape.py で重複を除く)。"
  ],
  "events": [
+  {
+   "id": "manual-ceo-2026-sf6",
+   "tournament": "CEO 2026 – Street Fighter 6",
+   "title": "STREET FIGHTER部門 – 『CEO 2026』に出場",
+   "divisions": ["STREET FIGHTER"],
+   "players": [],
+   "schedule": [
+    {"date": "2026-08-14", "end": "2026-08-16", "time": null,
+     "label": "会期 2026年8月14日(金)〜8月16日(日) ※開始時刻・出場選手は未発表",
+     "corrected": false, "approx": false}
+   ],
+   "streams": [],
+   "official": [
+    {"url": "https://liquipedia.net/fighters/Community_Effort_Orlando/2026/SF6", "label": "Liquipedia (CEO 2026 SF6)"},
+    {"url": "https://ceogaming.gg/", "label": "HP (CEO Gaming)"}
+   ],
+   "player_links": [],
+   "source": "https://liquipedia.net/fighters/Community_Effort_Orlando/2026/SF6",
+   "published": null,
+   "excerpt": "Capcom Pro Tour 2026 のプレミア大会。会期は Liquipedia の大会ページより。",
+   "reported": false,
+   "manual": true,
+   "note": "Liquipedia の SF6 部門にはまだ出場者一覧が載っておらず、ZETA公式の出場告知も未掲載のため手動で追加。出場選手が判明したら自動取得側に置き換わる。"
+  },
   {
    "id": "manual-idv-ijl2026summer-finals",
    "tournament": "第五人格8周年『Ghost Wedding 8arty』& 2026年夏季IJL決勝戦",

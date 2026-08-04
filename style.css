@@ -527,6 +527,8 @@ details.staff[open] > summary::before { content: "▾ "; }
 }
 
 .site-footer p { margin: 0 0 8px; }
+.site-footer ul { margin: 0 0 8px; padding-left: 1.2em; }
+.site-footer li { margin-bottom: 3px; }
 .site-footer a { color: #9fc4e8; }
 .site-footer .attrib { font-size: 11px; opacity: .75; }
 .site-footer .badge { display: inline-block; vertical-align: 1px; }

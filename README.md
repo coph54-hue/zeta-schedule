@@ -131,8 +131,37 @@ Liquipedia は User-Agent に用途と連絡先を入れることを求めてい
 | --- | --- |
 | 部門・所属メンバー | `https://zetadivision.com/team/<部門>`（`/members` の部門タブと同じ内容） |
 | 大会・試合日程・配信URL | ZETA DIVISION 公式ニュースの「〜に出場」記事（`■日程(日本時間)` と `■公式配信` を解析） |
-| 試合の開始日時・対戦相手・会期 | **Liquipedia** の各 wiki の `ZETA DIVISION` チームページ |
+| 試合の開始日時・対戦相手・会期・順位 | **Liquipedia** の各 wiki の `ZETA DIVISION` チームページ |
+| **公式告知前の出場情報** | **Liquipedia の「開催予定の大会」**のうち ZETA の選手が出場者として載っているもの |
+| **Shadowverse の日程** | **Shadowverse Premier Series 公式サイト**（Liquipedia に wiki が無いため） |
 | 補完分 | `extra_events.json`（手動） |
+
+### ZETA公式の告知漏れをどう埋めるか
+
+ZETA公式サイトの出場告知は大会の直前まで出ないことがあり、出ない大会もある。
+そのため、公式ニュースを待たずに**大会側の情報から出場を見つける**経路を用意している。
+
+1. 各 wiki の `Category:Upcoming Tournaments` から開催予定の大会一覧を取る（軽いクエリ）
+2. その大会ページが ZETA の選手ページ／`ZETA DIVISION` ページに**リンクしているか**を調べる
+   （出場者表は選手ページへのリンクになっている。これも軽いクエリで、50件ずつまとめて確認する）
+3. ヒットした大会だけページ本文を取得し、会期・配信・ティアを読む
+
+部門の判定は「どの選手がヒットしたか」を最優先にし、
+補助としてページ名の末尾（`/SF6` `/GGST` `/2XKO` `/SSBU`）を使う。
+
+Liquipedia 側のページ名が ZETA の表記と違う選手（`ももち`→`Momochi`、`ちゅらら`→`Tyurara`、
+`2WINz Toshi`→`Toshi (Japanese Player)` など）は `liquipedia.py` の `PLAYER_ALIASES` に書いてある。
+表記が同じ選手は、ページが実在し `ZETA DIVISION` へリンクしていることを確認してから使う
+（`Mike` `Shu` `Rose` のような他 wiki の同名選手を拾わないため）。
+
+`Category:Upcoming Tournaments` には終わった大会が残っていることがあるので、
+ページ名に過年度が入っているものは本文取得の前に落としている。
+
+### それでも漏れる場合
+
+大会ページに出場者一覧がまだ無いと、この方法でも見つけられない
+（例: CEO 2026 の SF6 部門は Liquipedia に出場者がまだ載っていない）。
+その場合は `extra_events.json` に手で足す。自動取得側に同じ大会が現れたらそちらが優先される。
 
 `scrape.py` を実行すると、この3つを突き合わせた `data.json` が再生成される。
 選手の増減や新しい出場告知は再実行するだけで反映される。
@@ -169,17 +198,27 @@ Liquipedia は User-Agent に用途と連絡先を入れることを求めてい
 - `action=parse` は 30 秒に 1 回、それ以外は 2 秒に 1 回まで
 - 取得結果を `.cache/` に保存し、既定 6 時間は再取得しない（`--force` で無効化）
 
-そのため初回は 8 wiki 分で 4 分ほどかかる。以降はキャッシュが効くので即座に終わる。
+そのため初回は 20〜30 分ほどかかる（チームページ 8 件 + 出場が見つかった大会ページの取得）。
+以降はキャッシュが効くので数秒で終わる。GitHub Actions では `actions/cache` で
+`.cache/` を run 間に持ち越すため、定期実行でも毎回まるごと取り直すことはない。
 Liquipedia を使わずに ZETA公式サイトだけで生成したい場合:
 
 ```bash
 cd ~/claude/zeta-schedule && python3 scrape.py --no-liquipedia
 ```
 
-Liquipedia のチームページが存在するのは以下の8 wiki（`liquipedia.py` の `WIKIS`）。
-格闘ゲーム系（fighters / smash）のページは戦績のみで試合予定を持たないため対象外にしている。
+Liquipedia の使い分けは次のとおり。
 
-`valorant` / `overwatch` / `apexlegends` / `pokemon` / `brawlstars` / `fortnite` / `teamfighttactics` / `identityv`
+| 用途 | 対象 wiki | 定数 |
+| --- | --- | --- |
+| 試合の開始日時・対戦相手・会期・戦績 | `valorant` `overwatch` `apexlegends` `pokemon` `brawlstars` `fortnite` `teamfighttactics` `identityv` | `WIKIS` |
+| 開催予定の大会からの出場検出 | 上記 + `fighters`（SF6/GGST/2XKO）`smash` `fifa` | `DISCOVERY_WIKIS` |
+
+格闘ゲーム系（fighters / smash）のチームページ・選手ページは戦績しか持たず試合予定が無いため、
+試合日時の取得元には入れていない。一方で大会ページには出場者一覧があるので、出場検出には使っている。
+
+Shadowverse と eMotorsports（グランツーリスモ）は Liquipedia に wiki が無い。
+Shadowverse はリーグ公式サイトから取得している（`shadowverse.py`）。
 
 Liquipedia の内容は CC-BY-SA 3.0 で提供されている。
 
@@ -235,8 +274,9 @@ TEAMFIGHT TACTICS は EWC など一部がチーム戦形式だが、通常は個
 ## ファイル構成
 
 ```
-scrape.py                     ZETA公式サイトの取得 + 手動補完 + Liquipedia 突き合わせ → data.json
+scrape.py                     ZETA公式 + 手動補完 + Shadowverse + Liquipedia を突き合わせ → data.json
 liquipedia.py                 Liquipedia API クライアント（単体実行で liquipedia.json も出せる）
+shadowverse.py                Shadowverse Premier Series 公式サイトの日程取得（単体実行可）
 build.py                      公開用の静的サイトを dist/ に出力
 data.json                     生成物: 部門・メンバー・大会・日程・配信URL・相違記録（要コミット）
 extra_events.json             手動補完する大会（公式告知が出るまでのつなぎ）

@@ -509,7 +509,11 @@ def name_similarity(a, b):
     ta, tb = name_tokens(a), name_tokens(b)
     if not ta or not tb:
         return 0.0
-    return len(ta & tb) / min(len(ta), len(tb))
+    common = ta & tb
+    # 「CEO 2026」と「Evo 2026」のように年号しか一致していないものは別大会とみなす
+    if not any(not t.isdigit() for t in common):
+        return 0.0
+    return len(common) / min(len(ta), len(tb))
 
 
 def _span(event):
@@ -543,6 +547,32 @@ def pick_event_for_result(events, division, tournament, when):
             continue
         sim = name_similarity(tournament, e["tournament"])
         if sim > best_sim and sim >= 0.5:
+            best, best_sim = e, sim
+    return best
+
+
+def pick_event_for_participation(events, divisions, name, url, start, end):
+    """
+    Liquipedia で見つけた出場を、既にある大会に紐づけるか新規にするかを決める。
+
+    これは「別の大会かもしれないもの」を扱うので、pick_event より条件を厳しくする。
+    同じ Liquipedia ページか、名前がかなり近くて会期が重なる場合だけ同一とみなす。
+    """
+    same_div = [e for e in events if set(divisions) & set(e["divisions"])]
+
+    for e in same_div:
+        if (e.get("liquipedia") or {}).get("url") == url:
+            return e
+
+    best, best_sim = None, 0.0
+    for e in same_div:
+        sim = name_similarity(name, e["tournament"])
+        if sim < 0.8:
+            continue
+        s, en = _span(e)
+        # 日程がまだ入っていない大会(ZETA の記事に「■日程」節が無い等)は名前だけで判断する
+        overlap = s is None or not (en < start or s > end)
+        if overlap and sim > best_sim:
             best, best_sim = e, sim
     return best
 
@@ -685,6 +715,62 @@ def merge_liquipedia(events, lp, roster_by_division):
                 "liquipedia": f"{t['start']}〜{t['end']}",
             })
 
+    # --- 2.5 開催予定の大会から見つけた出場 ---
+    # ZETA公式の出場告知が出ていない大会をここで拾う。
+    for p in lp.get("participation", []):
+        target = pick_event_for_participation(
+            events, p["divisions"], p["name"], p["url"], p["start"], p["end"])
+        if target:
+            ensure_lp(target, p["url"], p["name"])
+            target["liquipedia"].setdefault("period",
+                                            {"start": p["start"], "end": p["end"]})
+            for st in p["streams"]:
+                if not any(s["url"] == st["url"] for s in target["streams"]):
+                    target["streams"].append(dict(st, label=f"{st['label']} (Liquipedia)"))
+
+            # ZETA の記事に日程が無い(「■日程」節が無い等)大会は会期を補う
+            covered = any(s["date"] <= p["end"] and (s.get("end") or s["date"]) >= p["start"]
+                          for s in target["schedule"])
+            if not covered:
+                target["schedule"].append({
+                    "date": p["start"],
+                    "end": p["end"] if p["end"] != p["start"] else None,
+                    "time": None,
+                    "label": p.get("tier") or "Liquipedia の出場者一覧に掲載",
+                    "corrected": False, "approx": False, "source": "liquipedia",
+                })
+            continue
+
+        players = p["players"] or sorted({
+            n for d in p["divisions"] for n in roster_by_division.get(d, [])})
+        events.append({
+            "id": f"lp-part-{p['wiki']}-{re.sub(r'[^a-z0-9]+', '-', p['page'].lower())}",
+            "tournament": p["name"],
+            "title": f"{'/'.join(p['divisions'])}部門 – 『{p['name']}』",
+            "divisions": p["divisions"],
+            "players": players,
+            "schedule": [{
+                "date": p["start"], "end": p["end"] if p["end"] != p["start"] else None,
+                "time": None,
+                "label": p.get("tier") or "Liquipedia の出場者一覧に掲載",
+                "corrected": False, "approx": False, "source": "liquipedia",
+            }],
+            "streams": list(p["streams"]),
+            "official": [],
+            "player_links": [],
+            "source": p["url"],
+            "published": None,
+            "excerpt": (f"Liquipedia の「開催予定の大会」から検出。"
+                        f"ZETA公式サイトの出場告知はまだ出ていません。"),
+            "reported": False,
+            "result": None,
+            "from_liquipedia": True,
+            "liquipedia": {"url": p["url"], "tournament": p["name"],
+                           "period": {"start": p["start"], "end": p["end"]},
+                           "tier": p.get("tier")},
+            "conflicts": [],
+        })
+
     # --- 3. 戦績(順位) ---
     # 1つの大会に複数の戦績(予選1・予選2 など)が当たることがあるので、
     # イベントごとに最新の日付のものだけを採用する。
@@ -721,19 +807,91 @@ def merge_liquipedia(events, lp, roster_by_division):
     return events
 
 
+def merge_shadowverse(events, sv, roster_by_division):
+    """
+    Shadowverse Premier Series の公式サイトの日程を反映する。
+
+    Shadowverse は Liquipedia に wiki が無く、ZETA公式サイトも開幕告知しか出さないため、
+    リーグ公式サイトを最も確かな情報として扱う。
+    """
+    matches = sv.get("matches") or []
+    if not matches:
+        return events
+
+    name = sv["tournament"]
+    target = pick_event(events, "TCG", name, matches[0]["date"])
+    players = sv.get("roster") or roster_by_division.get("TCG", [])
+
+    if target is None:
+        target = {
+            "id": "shadowverse-premier-series",
+            "tournament": name,
+            "title": f"TCG部門 SHADOWVERSE – 『{name}』",
+            "divisions": ["TCG"],
+            "players": players,
+            "schedule": [], "streams": [], "official": [], "player_links": [],
+            "source": sv["source"], "published": None,
+            "excerpt": "Shadowverse Premier Series 公式サイトから取得。",
+            "reported": False, "result": None, "conflicts": [],
+            "from_shadowverse": True,
+        }
+        events.append(target)
+    else:
+        target.setdefault("conflicts", [])
+        if players:
+            target["players"] = players
+
+    target["shadowverse"] = {"url": sv["source"], "roster": sv.get("roster", [])}
+    if not any(o["url"] == sv["source"] for o in target["official"]):
+        target["official"].append({"url": sv["source"], "label": "HP（リーグ公式・日程/結果）"})
+
+    for m in matches:
+        # 対戦相手は画面側で別に出すのでラベルには入れない
+        label = m["label"]
+        if m["score"]:
+            label += f"  {m['score']} {'WIN' if m['won'] else 'LOSE'}"
+
+        hit = next((s for s in target["schedule"] if s["date"] == m["date"]), None)
+        if hit is None:
+            target["schedule"].append({
+                "date": m["date"], "end": None, "time": m["time"], "label": label,
+                "corrected": False, "approx": False, "source": "shadowverse",
+                "opponent": m["opponent"],
+            })
+        else:
+            if hit.get("time") and m["time"] and hit["time"] != m["time"]:
+                target["conflicts"].append({
+                    "field": "time", "date": m["date"],
+                    "zeta": hit["time"], "liquipedia": m["time"],
+                    "source": "Shadowverse Premier Series 公式",
+                })
+            hit["time"] = m["time"] or hit.get("time")
+            hit["label"] = label
+            hit["opponent"] = m["opponent"]
+            hit["source"] = "shadowverse"
+            hit["approx"] = False
+
+        for st in m["streams"]:
+            if not any(s["url"] == st["url"] for s in target["streams"]):
+                target["streams"].append(st)
+
+    target["schedule"].sort(key=lambda s: (s["date"], s["time"] or "99:99"))
+    return events
+
+
 # ---------------------------------------------------------------- main
 
 def main():
-    print("[1/3] 部門・メンバーを取得中 ...")
+    print("[1/5] 部門・メンバーを取得中 ...")
     teams = scrape_roster()
     for t in teams:
         print(f"    {t['name']}: {len(t['members'])}名")
 
-    print("[2/3] ニュース記事一覧を取得中 ...")
+    print("[2/5] ニュース記事一覧を取得中 ...")
     urls = news_urls()
     print(f"    {len(urls)} 件")
 
-    print("[3/3] 記事を解析中 ...")
+    print("[3/5] 記事を解析中 ...")
     with ThreadPoolExecutor(10) as ex:
         pages = list(ex.map(lambda u: (u, fetch(u)), urls))
     articles = [a for a in (parse_article(u, h) for u, h in pages) if a]
@@ -801,15 +959,31 @@ def main():
             events.append(e)
         print(f"    手動補完: {sum(1 for e in events if e.get('manual'))}件")
 
+    # Shadowverse はリーグ公式サイトから日程を取る
+    roster = {t["name"]: [m["name"] for m in t["members"] if "ATHLETE" in m["role"]]
+              for t in teams}
+    if "--no-shadowverse" not in sys.argv:
+        print("[4/5] Shadowverse Premier Series 公式サイトを取得中 ...")
+        try:
+            import shadowverse
+            sv = shadowverse.collect()
+            merge_shadowverse(events, sv, roster)
+            print(f"    ZETA の試合 {len(sv['matches'])}件")
+        except Exception as e:                                  # noqa: BLE001
+            print(f"  ! Shadowverse の取得に失敗しました: {e}", file=sys.stderr)
+
     # Liquipedia を突き合わせる(食い違いは Liquipedia 側を採用)
     lp_info = None
     if "--no-liquipedia" not in sys.argv:
-        print("[4/4] Liquipedia と突き合わせ中 ...")
+        print("[5/5] Liquipedia と突き合わせ中 ...")
         try:
             import liquipedia
-            lp = liquipedia.collect(0 if "--force" in sys.argv else liquipedia.CACHE_TTL)
-            roster = {t["name"]: [m["name"] for m in t["members"] if "ATHLETE" in m["role"]]
-                      for t in teams}
+            member_divisions = {}
+            for div, names in roster.items():
+                for n in names:
+                    member_divisions.setdefault(n, []).append(div)
+            lp = liquipedia.collect(0 if "--force" in sys.argv else liquipedia.CACHE_TTL,
+                                    member_divisions)
             merge_liquipedia(events, lp, roster)
             lp_info = {"generated_at": lp["generated_at"], "team_pages": lp["team_pages"],
                        "matches": len(lp["matches"]), "tournaments": len(lp["tournaments"])}

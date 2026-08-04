@@ -15,6 +15,7 @@ Liquipedia の API 利用規約に合わせて
 """
 
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -54,6 +55,45 @@ WIKIS = {
 
 TEAM_PAGE = "ZETA DIVISION"
 
+# 出場大会を探しに行く wiki と、その wiki が扱う ZETA の部門。
+# ZETA公式サイトの出場告知は直前まで出ないことがあるため、
+# 各 wiki の「開催予定の大会」から ZETA の選手が載っているものを拾う。
+DISCOVERY_WIKIS = {
+    "fighters": ["STREET FIGHTER", "GUILTY GEAR", "2XKO"],
+    "smash": ["SUPER SMASH BROS."],
+    "valorant": ["VALORANT", "VALORANT ACADEMY"],
+    "overwatch": ["OVERWATCH"],
+    "apexlegends": ["APEX LEGENDS"],
+    "pokemon": ["POKÉMON UNITE", "TCG"],
+    "brawlstars": ["BRAWL STARS"],
+    "fortnite": ["FORTNITE"],
+    "teamfighttactics": ["TEAMFIGHT TACTICS"],
+    "identityv": ["IDENTITY V"],
+    "fifa": ["FC"],
+}
+
+# Liquipedia 側のページ名が ZETA の表記と一致しない選手。
+# 各 wiki の ZETA DIVISION ページのリンクから確認したもの。
+PLAYER_ALIASES = {
+    "fighters": {
+        "Momochi": "ももち", "Higuchi": "ひぐち", "Yamaguchi": "ヤマグチ",
+        "Tyurara": "ちゅらら", "Haru": "2WINz Haru",
+        "Toshi (Japanese Player)": "2WINz Toshi",
+    },
+    "smash": {"Acola": "あcola", "Rarukun": "らる"},
+    "overwatch": {"KNIFE": "Knife"},
+    "pokemon": {"Romumaru": "Rom"},
+    "identityv": {"Hametsu": "Hametu"},
+}
+
+# 大会ページ名の末尾でタイトルが分かる wiki 用
+SUFFIX_DIVISION = {
+    "SF6": "STREET FIGHTER",
+    "GGST": "GUILTY GEAR",
+    "2XKO": "2XKO",
+    "SSBU": "SUPER SMASH BROS.",
+}
+
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
 
@@ -74,7 +114,11 @@ def _throttle(action):
 def api(wiki, params, ttl=CACHE_TTL):
     """Liquipedia API を叩く。キャッシュが新しければそれを返す。"""
     CACHE.mkdir(exist_ok=True)
-    key = re.sub(r"[^\w.-]", "_", f"{wiki}-{params.get('action')}-{params.get('page', '')}")
+    # パラメータ全体をキーに含める。action と page だけだと
+    # 同じ wiki の別クエリ同士がキャッシュを共有してしまう。
+    canon = "&".join(f"{k}={params[k]}" for k in sorted(params))
+    label = re.sub(r"[^\w.-]", "_", f"{wiki}-{params.get('action')}-{params.get('page', '')}")[:80]
+    key = f"{label}-{hashlib.sha1(canon.encode('utf-8')).hexdigest()[:10]}"
     path = CACHE / f"{key}.json"
     if path.exists() and time.time() - path.stat().st_mtime < ttl:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -304,9 +348,165 @@ def extract_tournaments(html, wiki, today):
     return uniq
 
 
+# ---------------------------------------------------------------- 出場大会の発見
+
+def _chunks(seq, n):
+    seq = list(seq)
+    for i in range(0, len(seq), n):
+        yield seq[i:i + n]
+
+
+def _query_all(wiki, params, key, cont_key, ttl):
+    """continue 付きのクエリをすべて回収する。"""
+    out, cont = [], None
+    while True:
+        p = dict(params)
+        if cont:
+            p[cont_key] = cont
+        r = api(wiki, p, ttl)
+        q = r.get("query", {})
+        if key == "pages":
+            out.extend(q.get("pages", {}).values())
+        else:
+            out.extend(q.get(key, []))
+        cont = r.get("continue", {}).get(cont_key)
+        if not cont:
+            return out
+
+
+def resolve_ids(wiki, roster, ttl):
+    """
+    その wiki で ZETA を指すページ名の一覧を作る。
+
+    戻り値は {Liquipedia のページ名: ZETA の登録名(チームページなら None)}。
+    """
+    ids = {TEAM_PAGE: None}
+    aliases = PLAYER_ALIASES.get(wiki, {})
+    ids.update(aliases)
+
+    # 表記が同じ選手は、ページが実在し ZETA DIVISION へリンクしていれば採用する
+    cand = {}
+    for name in roster:
+        for form in {name, name[:1].upper() + name[1:]}:
+            if form.isascii() and form not in ids:
+                cand[form] = name
+    if cand:
+        for group in _chunks(sorted(cand), 40):
+            pages = _query_all(wiki, {"action": "query", "titles": "|".join(group),
+                                      "prop": "links", "pllimit": "max", "redirects": 1},
+                               "pages", "plcontinue", ttl)
+            merged = {}
+            for p in pages:
+                if "missing" in p:
+                    continue
+                merged.setdefault(p["title"], set()).update(
+                    l["title"] for l in p.get("links", []))
+            for title, links in merged.items():
+                if TEAM_PAGE in links and title in cand:
+                    ids[title] = cand[title]
+    return ids
+
+
+def find_participation(wiki, ids, ttl):
+    """開催予定の大会のうち、ZETA のページにリンクしているものを返す。"""
+    members = _query_all(wiki, {"action": "query", "list": "categorymembers",
+                                "cmtitle": "Category:Upcoming Tournaments",
+                                "cmlimit": 500, "cmnamespace": 0},
+                         "categorymembers", "cmcontinue", ttl)
+    titles = [m["title"] for m in members]
+    hits = {}
+    for group in _chunks(titles, 50):
+        pages = _query_all(wiki, {"action": "query", "titles": "|".join(group),
+                                  "prop": "links", "pllimit": "max"},
+                           "pages", "plcontinue", ttl)
+        for p in pages:
+            matched = set(ids) & {l["title"] for l in p.get("links", [])}
+            if matched:
+                hits.setdefault(p["title"], set()).update(matched)
+    return {k: sorted(v) for k, v in hits.items()}
+
+
+INFOBOX_DATE = re.compile(r"(Start|End)\s*Date:?\s*</div>\s*<div[^>]*>\s*([0-9]{4}-[0-9]{2}-[0-9]{2})")
+
+
+def looks_current(page, today):
+    """
+    ページ名に古い年が入っているものを落とす。
+
+    Category:Upcoming Tournaments には終わった大会が残っていることがあり、
+    そのまま全部ページ取得すると 30 秒 x 件数だけ無駄になる。
+    """
+    years = [int(y) for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", page)]
+    if years and max(years) < today.year:
+        return False
+    return True
+
+
+def parse_tournament(wiki, page, ttl):
+    """大会ページの infobox から名称・会期・配信を取り出す。"""
+    html = page_html(wiki, page, ttl)
+    if not html:
+        return None
+    flat = re.sub(r"\s+", " ", html)
+
+    dates = {}
+    for m in re.finditer(r"(Start|End) Date:?(.{0,200}?)([0-9]{4}-[0-9]{2}-[0-9]{2})", flat):
+        dates.setdefault(m.group(1), m.group(3))
+
+    name = None
+    m = re.search(r'infobox-header[^>]*>(.*?)</div>', html, re.S)
+    if m:
+        name = text_of(re.sub(r'<span class="infobox-buttons.*?</span>', "", m.group(1), flags=re.S))
+    if not name:
+        name = page.split("/")[0]
+
+    streams = [normalize_stream(u) for u in dict.fromkeys(re.findall(r'"(/[^"]*Special:Stream/[^"]+)"', html))]
+
+    tier = None
+    m = re.search(r"Liquipedia Tier:?(.{0,200}?)<a[^>]*>([^<]+)</a>", flat)
+    if m:
+        tier = m.group(2).strip()
+
+    return {
+        "wiki": wiki,
+        "page": page,
+        "name": name,
+        "start": dates.get("Start"),
+        "end": dates.get("End") or dates.get("Start"),
+        "tier": tier,
+        "streams": streams,
+        "url": f"https://liquipedia.net/{wiki}/{urllib.parse.quote(page.replace(' ', '_'))}",
+    }
+
+
+def divisions_for(wiki, page, matched, ids, member_divisions):
+    """マッチした選手とページ名の末尾から、どの部門の話かを決める。"""
+    from_players = []
+    for t in matched:
+        zeta_name = ids.get(t)
+        for dv in member_divisions.get(zeta_name, []):
+            if dv not in from_players:
+                from_players.append(dv)
+
+    suffix = SUFFIX_DIVISION.get(page.rsplit("/", 1)[-1])
+    if suffix and from_players:
+        narrowed = [d for d in from_players if d == suffix]
+        if narrowed:
+            return narrowed
+    if suffix:
+        return [suffix]
+    if from_players:
+        return from_players
+    return list(DISCOVERY_WIKIS.get(wiki, []))
+
+
 # ---------------------------------------------------------------- main
 
-def collect(ttl=CACHE_TTL):
+def collect(ttl=CACHE_TTL, member_divisions=None, max_lookups=40):
+    """
+    member_divisions: {ZETAの登録名: [部門名]} を渡すと、開催予定の大会から
+    ZETA の出場を探して participation に入れる(ZETA公式の告知漏れ対策)。
+    """
     today = datetime.now(JST).date()
     matches, tournaments, achievements, pages = [], [], [], {}
 
@@ -326,18 +526,62 @@ def collect(ttl=CACHE_TTL):
             a["division"] = division
             achievements.append(a)
 
+    participation = []
+    if member_divisions:
+        roster = list(member_divisions)
+        candidates = []
+        for wiki in DISCOVERY_WIKIS:
+            names = [n for n in roster
+                     if set(member_divisions[n]) & set(DISCOVERY_WIKIS[wiki])]
+            if not names:
+                continue
+            try:
+                ids = resolve_ids(wiki, names, ttl)
+                hits = find_participation(wiki, ids, ttl)
+            except Exception as e:                              # noqa: BLE001
+                print(f"  ! {wiki} の出場探索に失敗: {e}", file=sys.stderr)
+                continue
+            fresh = {p: m for p, m in hits.items() if looks_current(p, today)}
+            skipped = len(hits) - len(fresh)
+            print(f"  Liquipedia: {wiki} 開催予定の大会から {len(fresh)}件ヒット"
+                  + (f"（過年度 {skipped}件は除外）" if skipped else ""), flush=True)
+            for page, matched in fresh.items():
+                candidates.append((wiki, page, matched, ids))
+
+        # 大会ページの取得は 30 秒に 1 回なので上限をつける
+        for wiki, page, matched, ids in candidates[:max_lookups]:
+            info = parse_tournament(wiki, page, ttl)
+            if not info or not info["start"]:
+                continue
+            if info["end"] and info["end"] < today.isoformat():
+                continue
+            info["divisions"] = divisions_for(wiki, page, matched, ids, member_divisions)
+            info["players"] = [ids[t] for t in matched if ids.get(t)]
+            participation.append(info)
+
     return {
         "generated_at": datetime.now(JST).isoformat(timespec="seconds"),
         "team_pages": pages,
         "matches": matches,
         "tournaments": tournaments,
         "achievements": achievements,
+        "participation": participation,
     }
 
 
 def main():
     ttl = 0 if "--force" in sys.argv else CACHE_TTL
-    data = collect(ttl)
+    # 単体実行のときは data.json から部門とメンバーを読む
+    member_divisions = None
+    data_path = Path(__file__).with_name("data.json")
+    if data_path.exists():
+        teams = json.loads(data_path.read_text(encoding="utf-8"))["teams"]
+        member_divisions = {}
+        for t in teams:
+            for m in t["members"]:
+                if "ATHLETE" in m["role"]:
+                    member_divisions.setdefault(m["name"], []).append(t["name"])
+    data = collect(ttl, member_divisions)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n=> {OUT} (試合 {len(data['matches'])} / 大会 {len(data['tournaments'])}"
           f" / 戦績 {len(data['achievements'])})")
@@ -346,6 +590,10 @@ def main():
               f"vs {m['opponent'] or '?'} — {m['tournament']}")
     for a in sorted(data["achievements"], key=lambda x: x["date"], reverse=True)[:12]:
         print(f"    {a['date']} {a['place_text']:>8}  [{a['division']}] {a['tournament']}")
+    print(f"\n  開催予定の大会から見つけた出場 {len(data['participation'])}件:")
+    for p in sorted(data["participation"], key=lambda x: x["start"]):
+        print(f"    {p['start']}〜{p['end']} [{'/'.join(p['divisions'])}] {p['name']}"
+              f"  出場: {', '.join(p['players']) or 'チーム'}")
 
 
 if __name__ == "__main__":

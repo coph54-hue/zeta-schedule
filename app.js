@@ -166,9 +166,10 @@ function schedRow(e, s, todayStr) {
   const conflict = (e.conflicts || []).find((c) => c.date === s.date && c.field !== "period");
   if (conflict) {
     label.appendChild(el("span", "conflict",
-      ` ZETA公式サイトの記載は ${conflict.zeta}（Liquipedia の ${conflict.liquipedia} を採用）`));
+      ` ZETA公式サイトの記載は ${conflict.zeta}（${conflict.source || "Liquipedia"} の ${conflict.liquipedia} を採用）`));
   }
   if (s.source === "liquipedia") label.appendChild(el("span", "src-tag", "Liquipedia"));
+  else if (s.source === "shadowverse") label.appendChild(el("span", "src-tag", "リーグ公式"));
   li.appendChild(label);
   return li;
 }
@@ -235,7 +236,8 @@ function eventCard(e, { showDivision = false, player = null } = {}) {
   if (badge) top.appendChild(badge);
   else top.appendChild(statusBadge(e));
   if (e.manual) top.appendChild(el("span", "badge badge-manual", "外部ソース"));
-  if (e.from_liquipedia) top.appendChild(el("span", "badge badge-lp", "Liquipedia"));
+  if (e.shadowverse) top.appendChild(el("span", "badge badge-lp", "リーグ公式"));
+  else if (e.from_liquipedia) top.appendChild(el("span", "badge badge-lp", "Liquipedia"));
   else if (e.liquipedia) top.appendChild(el("span", "badge badge-lp", "Liquipedia照合済"));
   card.appendChild(top);
 
@@ -375,7 +377,8 @@ function renderUpcoming(root) {
         a.href = e.source; a.target = "_blank"; a.rel = "noopener";
         title.appendChild(a);
         if (e.manual) title.appendChild(el("span", "badge badge-manual", " 外部ソース"));
-        if (e.liquipedia) title.appendChild(el("span", "badge badge-lp",
+        if (e.shadowverse) title.appendChild(el("span", "badge badge-lp", " リーグ公式"));
+        else if (e.liquipedia) title.appendChild(el("span", "badge badge-lp",
           e.from_liquipedia ? " Liquipedia" : " Liquipedia照合済"));
         main.appendChild(title);
         if (showResult) {
